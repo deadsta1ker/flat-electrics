@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="386" viewBox="0 0 870 386">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="870" height="386" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр14 — Подсветка шкафов (коридор + рабочая зона)</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF14 6A · QD2 30 мА · 3×1,5 · 2 вывода</text>
+<line x1="40" y1="78" x2="830" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,218 330,218" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,218 582,218 582,152 620,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,218 582,218 582,284 620,284" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="176" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="213" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF14</tspan>
+<tspan x="145" dy="20">6A</tspan>
+</text>
+<rect x="330" y="176" width="210" height="84" rx="10" fill="#FFF4E5" stroke="#B26A00" stroke-width="2.0"/>
+<text x="435" y="213" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A4A00" text-anchor="middle">
+<tspan x="435" dy="0">К14</tspan>
+<tspan x="435" dy="20">коробка</tspan>
+</text>
+<rect x="620" y="100" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">E3</tspan>
+<tspan x="725" dy="20">шкаф</tspan>
+<tspan x="725" dy="20">коридор</tspan>
+</text>
+<rect x="620" y="232" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="269" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">E8</tspan>
+<tspan x="725" dy="20">шкаф</tspan>
+<tspan x="725" dy="20">рабочая зона</tspan>
+</text>
+<text x="40" y="368" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Коробка от щита; E3 — шкаф в прихожей, E8 — шкаф рабочей зоны. E8 — 8-й вывод.</text>
+</svg>

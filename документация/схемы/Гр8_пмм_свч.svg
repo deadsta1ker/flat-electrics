@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="254" viewBox="0 0 580 254">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="580" height="254" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр8 — СВЧ</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF8 16A · QD2 30 мА · 3×2,5 · 1 розетка</text>
+<line x1="40" y1="78" x2="540" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,152 330,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="110" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF8</tspan>
+<tspan x="145" dy="20">16A</tspan>
+</text>
+<rect x="330" y="100" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="435" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="435" dy="0">Р9</tspan>
+<tspan x="435" dy="20">СВЧ</tspan>
+<tspan x="435" dy="20">H=1600</tspan>
+</text>
+<text x="40" y="236" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Отдельная линия СВЧ; ПММ на Гр9.</text>
+</svg>

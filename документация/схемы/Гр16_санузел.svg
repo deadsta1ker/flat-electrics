@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="254" viewBox="0 0 1450 254">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="1450" height="254" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр16 — Санузел (фактическая линия)</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF16 16A · QD2 30 мА · 3×2,5 · 3 розетки + T1</text>
+<line x1="40" y1="78" x2="1410" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,152 330,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,152 620,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,152 910,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="1120,152 1200,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="110" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF16</tspan>
+<tspan x="145" dy="20">16A</tspan>
+</text>
+<rect x="330" y="100" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="435" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="435" dy="0">Р28</tspan>
+<tspan x="435" dy="20">стиралка</tspan>
+<tspan x="435" dy="20">H=1000</tspan>
+</text>
+<rect x="620" y="100" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">Р26</tspan>
+<tspan x="725" dy="20">раковина</tspan>
+<tspan x="725" dy="20">H=1000</tspan>
+</text>
+<rect x="910" y="110" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="1015" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="1015" dy="0">T1</tspan>
+<tspan x="1015" dy="20">тёплый пол</tspan>
+</text>
+<rect x="1200" y="100" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1305" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1305" dy="0">Р27</tspan>
+<tspan x="1305" dy="20">полотенце-</tspan>
+<tspan x="1305" dy="20">сушитель</tspan>
+</text>
+<text x="40" y="236" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Р28 → Р26 → T1 → Р27; Гр14/15 объединены; 4,38 кВт, 16 А на границе.</text>
+</svg>

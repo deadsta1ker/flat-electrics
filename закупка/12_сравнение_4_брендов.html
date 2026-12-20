@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение защитных аппаратов ЩР-1 — ABB / IEK / EKF / Systeme Electric</title>
+<style>
+:root{
+  --ink:#16202e; --muted:#5c6b7f; --line:#d9e0e8; --bg:#f4f6f9; --card:#ffffff;
+  --navy:#12263f; --green:#147a3d; --green-bg:#e6f4ec; --amber:#8a5a00; --amber-bg:#fdf1d8;
+  --violet:#5b3fa8; --violet-bg:#efeafd; --red:#a3231b; --red-bg:#fbe7e5; --blue:#1f5fa8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.45}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 20px 56px}
+header.hero{background:var(--navy);color:#fff;border-radius:14px;padding:30px 32px 26px;margin-bottom:22px}
+header.hero h1{margin:0 0 6px;font-size:27px;line-height:1.2;letter-spacing:-.2px}
+header.hero .sub{color:#c6d3e2;font-size:15px;margin-bottom:18px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 20px}
+.meta div{border-left:2px solid #3f5d80;padding-left:10px}
+.meta dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#93a9c2;margin-bottom:2px}
+.meta dd{margin:0;font-size:14px;color:#eef4fb}
+h2{font-size:19px;margin:30px 0 10px;letter-spacing:-.1px}
+h2 .num{color:var(--muted);font-weight:600;margin-right:6px}
+.note-box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.note-box h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.note-box ol{margin:0;padding-left:20px}
+.note-box li{margin:4px 0}
+  .note-box{padding:10px 12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:12px 0 0 12px;background:var(--navy)}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3{margin:0;font-size:17px}
+.card-best{font-size:10px;text-transform:uppercase;letter-spacing:.05em;background:var(--green-bg);
+  color:var(--green);border-radius:20px;padding:2px 8px;font-weight:700}
+.card-total{font-size:26px;font-weight:800;letter-spacing:-.6px;margin:8px 0 0;white-space:nowrap}
+.card-total span{font-size:16px;font-weight:600;color:var(--muted);white-space:nowrap}
+.card-sub{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.card-stats{margin:0;padding:0;font-size:12.5px}
+.card-stats div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px dashed var(--line)}
+.card-stats dt{color:var(--muted)}
+.card-stats dd{margin:0;text-align:right;font-weight:600}
+.card-delta{margin-top:10px;padding:7px 10px;border-radius:8px;font-size:12.5px;background:#eef1f5}
+.card-delta.neg{background:var(--green-bg);color:var(--green)}
+.card-delta.pos{background:var(--red-bg);color:var(--red)}
+.card-delta.zero{background:#eef1f5;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+thead th{position:sticky;top:0;background:#eef2f7;color:var(--navy);font-size:12px;text-align:left;
+  padding:10px 8px;border-bottom:2px solid var(--line);z-index:2}
+tbody th,tbody td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top;font-size:12.5px}
+tbody tr:nth-child(even){background:#fafbfd}
+tfoot th,tfoot td{background:#eef2f7;border-top:2px solid var(--line);font-size:13.5px;padding:11px 8px}
+.foot-lab{text-align:right;color:var(--navy);font-size:12.5px}
+.foot-sum{font-weight:800;color:var(--navy);white-space:nowrap;border-left:3px solid var(--navy)}
+th.pos{white-space:nowrap;font-weight:700;width:92px}
+.pos-no{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:11px;line-height:20px;text-align:center;margin-right:6px}
+.pos-id{font-size:12.5px}
+td.req{width:150px;color:var(--muted)}
+td.qty{width:42px;text-align:center;font-weight:700}
+td.cell{width:calc((100% - 290px)/4);min-width:215px;border-left:3px solid transparent}
+td.st-confirmed{border-left-color:var(--green)}
+td.st-order{border-left-color:var(--amber)}
+td.st-analog{border-left-color:var(--violet)}
+td.st-none{border-left-color:var(--red);color:var(--red)}
+.cell-model{font-weight:700;color:var(--navy);margin-bottom:4px}
+.chip-row{margin-bottom:4px}
+.chip{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+  border-radius:20px;padding:1px 8px}
+.st-confirmed .chip{background:var(--green-bg);color:var(--green)}
+.st-order .chip{background:var(--amber-bg);color:var(--amber)}
+.st-analog .chip{background:var(--violet-bg);color:var(--violet)}
+.chip-analog{background:var(--violet-bg);color:var(--violet)}
+.chip-order{background:var(--amber-bg);color:var(--amber)}
+.chip-note{background:#eef1f5;color:var(--muted)}
+.cell-art{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  background:#f1f4f8;border-radius:4px;padding:1px 5px;display:inline-block;margin-bottom:4px;word-break:break-all}
+.cell-price{font-weight:800;font-size:14px;white-space:nowrap}
+.unit{font-weight:500;font-size:11px;color:var(--muted)}
+.cell-sum{color:var(--muted);font-size:11.5px;margin-bottom:4px}
+.cell-stock{font-size:12px}
+.st-order .cell-stock{color:var(--amber);font-weight:700}
+.cell-seller{font-size:11.5px;color:var(--muted)}
+.cell-link{font-size:11.5px;color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.cell-link:hover{border-bottom-style:solid}
+.cell-note{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.section-note{font-size:13px;color:var(--muted);margin:-2px 0 8px}
+.devs{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto}
+.devs table{min-width:900px}
+.devs thead th{position:static}
+.devs td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+.devs td:first-child{white-space:nowrap;font-weight:600}
+.devs td:nth-child(2){white-space:nowrap}
+.devs td.num{white-space:nowrap;font-weight:700}
+.small{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.empty p{margin:6px 0}
+.empty ul{margin:8px 0 0;padding-left:20px}
+.empty li{margin:4px 0}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media (max-width:1250px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .wrap{padding:16px 12px 40px}
+  header.hero{padding:22px 20px}
+  header.hero h1{font-size:21px}
+  .cards{grid-template-columns:1fr}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody,tbody tr,tbody td,tbody th{display:block;width:auto}
+  tbody tr{border:1px solid var(--line);border-radius:10px;margin:10px;padding:8px;background:#fff}
+  tbody tr:nth-child(even){background:#fff}
+  tbody th.pos{border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:6px}
+  td.req,td.qty{width:auto;display:inline-block;margin-right:12px}
+  td.qty::before{content:"Кол-во: ";color:var(--muted)}
+  td.cell{border-left:3px solid transparent;border-top:1px solid var(--line);padding:10px 6px}
+  td.cell::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+  tfoot{display:none}
+}
+@page{size:A4 landscape;margin:9mm}
+@media print{
+  body{background:#fff;font-size:9px;line-height:1.3}
+  .wrap{max-width:none;padding:0}
+  header.hero{background:#fff;color:#000;border:1px solid #000;border-radius:0;padding:8px 10px;margin-bottom:6px}
+  header.hero h1{font-size:17px;margin-bottom:2px}
+  header.hero .sub{font-size:9px;margin-bottom:6px}
+  header.hero .sub,.meta dd{color:#333}
+  .meta{gap:4px 12px}
+  .meta dt{color:#555;font-size:7px}
+  .meta dd{font-size:8.5px}
+  .note-box{padding:6px 10px;margin-bottom:6px;border-radius:0}
+  .note-box h3{font-size:8px;margin-bottom:3px}
+  .note-box li{font-size:7.8px;line-height:1.25;margin:1px 0}
+  h2{font-size:12px;margin:8px 0 4px;break-after:avoid;page-break-after:avoid}
+  .cards{grid-template-columns:repeat(4,1fr);gap:5px;display:grid}
+  .card{break-inside:avoid;box-shadow:none;padding:6px 8px;border-radius:0}
+  .card h3{font-size:10px}
+  .card-best{font-size:6.5px;padding:1px 5px}
+  .card-total{font-size:16px;margin:3px 0 0;letter-spacing:-.4px}
+  .card-total span{font-size:10px}
+  .card-sub{display:none}
+  .card-stats{font-size:7.5px}
+  .card-stats div{padding:2px 0}
+  .card-delta{font-size:7.5px;padding:3px 5px;margin-top:4px;border-radius:0}
+  .legend{font-size:7px;gap:8px;margin:4px 0 0}
+  .section-note{font-size:7.5px;margin:2px 0 4px}
+  .table-wrap{overflow:visible;border:none}
+  table{min-width:0;font-size:8px;table-layout:fixed;width:100%}
+  th.pos{width:7%;white-space:normal}
+  td.req{width:11%;font-size:7.5px}
+  td.qty{width:3.5%}
+  td.cell{min-width:0;width:19.6%;border-left-width:2px}
+  .cell-model{font-size:7.6px}
+  .cell-price{font-size:8.4px}
+  .cell-art{font-size:6.8px}
+  .cell-seller,.cell-stock,.cell-sum,.cell-link{font-size:6.8px}
+  .cell-note{font-size:6.4px}
+  thead th{position:static}
+  tbody tr{break-inside:avoid;page-break-inside:avoid}
+  .cell-link{color:#000;text-decoration:none;border:0}
+  a[href]::after{content:""}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Защитные аппараты ЩР-1: сравнение четырёх брендов</h1>
+  <div class="sub">ABB (проект) · IEK · EKF · Systeme Electric — только автоматы, УЗО и реле напряжения</div>
+  <dl class="meta">
+    <div><dt>Объект</dt><dd>Квартирный щит ЩР-1, Москва</dd></div>
+    <div><dt>Дата проверки</dt><dd>17.12.2026</dd></div>
+    <div><dt>Источник</dt><dd>shop220.ru — розница, Москва, цены с НДС</dd></div>
+    <div><dt>Продавец</dt><dd>ООО «Шоп220» (shop220.ru)</dd></div>
+    <div><dt>Состав</dt><dd>20 позиций: Q1, QD1, QD2, QV1, QF1–QF17</dd></div>
+  </dl>
+</header>
+
+<section class="note-box">
+  <h3>Допущения и методика</h3>
+  <ol>
+    <li>Состав — 20 позиций задания: вводной автомат, два УЗО, реле напряжения и 16 групповых автоматов. Дифавтоматы не включены: в проекте схема QF + общее УЗО QD2.</li>
+    <li>Для групповых автоматов выбран ряд <b>6 кА</b>, как у ABB S201. У IEK и EKF есть более дешёвые 4,5 кА в наличии — они не применялись, чтобы не снижать отключающую способность.</li>
+    <li>Номиналы, число полюсов, характеристика C, типы УЗО A и A-S не менялись. Если у бренда нет типа A-S, позиция помечена «аналог» с перечнем отклонений и не выдаётся за точное соответствие.</li>
+    <li>Реле напряжения: у ABB — проектный Novatek РН-240Т; у IEK и EKF — реле бренда; у Systeme Electric своего модульного реле 40 А нет — Novatek как аналог.</li>
+    <li>Цены — розница shop220.ru с НДС, регион Москва, на 17.12.2026. Продавец всех строк — ООО «Шоп220» (shop220.ru), собственная розница; сторонних ИП и маркетплейс-продавцов нет.</li>
+    <li>«Под заказ» — цена и артикул подтверждены, остаток на карточке не показан (шкала остатка пустая). Такие строки входят в сумму, но отмечены отдельно.</li>
+    <li>Наличие 11 шт автоматов C16 поштучно на карточках не показано — количество подтвердить при заказе.</li>
+    <li>Запасной автомат C10 из корзины проекта (4-я шт) в сравнение не включён: по заданию QF1–QF3 — 3 шт, всего 16 автоматов.</li>
+  </ol>
+</section>
+
+<h2><span class="num">1.</span>Итоги по брендам</h2>
+<div class="cards">
+    <article class="card card-abb">
+      <div class="card-top">
+        <h3>ABB</h3>
+      </div>
+      <div class="card-total">32 882,11 <span>₽</span></div>
+      <div class="card-sub">итог по 20 позициям, включая аналоги</div>
+      <dl class="card-stats">
+        <div><dt>Точные позиции</dt><dd>20 / 20 — 32 882,11 ₽</dd></div>
+        <div><dt>Аналоги</dt><dd>0 — 0,00 ₽</dd></div>
+        <div><dt>В наличии</dt><dd>19 / 20</dd></div>
+        <div><dt>Покрытие</dt><dd><b>20 / 20</b></dd></div>
+      </dl>
+      <div class="card-delta zero">Дельта к ABB: <b>база</b></div>
+    </article>
+    <article class="card card-iek">
+      <div class="card-top">
+        <h3>IEK</h3>
+      </div>
+      <div class="card-total">16 045,79 <span>₽</span></div>
+      <div class="card-sub">итог по 20 позициям, включая аналоги</div>
+      <dl class="card-stats">
+        <div><dt>Точные позиции</dt><dd>20 / 20 — 16 045,79 ₽</dd></div>
+        <div><dt>Аналоги</dt><dd>0 — 0,00 ₽</dd></div>
+        <div><dt>В наличии</dt><dd>20 / 20</dd></div>
+        <div><dt>Покрытие</dt><dd><b>20 / 20</b></dd></div>
+      </dl>
+      <div class="card-delta neg">Дельта к ABB: <b>16 836,32 ₽ (−51,2 %)</b></div>
+    </article>
+    <article class="card card-ekf">
+      <div class="card-top">
+        <h3>EKF</h3><span class="card-best">минимум по сумме</span>
+      </div>
+      <div class="card-total">9 284,12 <span>₽</span></div>
+      <div class="card-sub">итог по 20 позициям, включая аналоги</div>
+      <dl class="card-stats">
+        <div><dt>Точные позиции</dt><dd>19 / 20 — 6 409,74 ₽</dd></div>
+        <div><dt>Аналоги</dt><dd>1 — 2 874,38 ₽</dd></div>
+        <div><dt>В наличии</dt><dd>3 / 20</dd></div>
+        <div><dt>Покрытие</dt><dd><b>20 / 20</b></dd></div>
+      </dl>
+      <div class="card-delta neg">Дельта к ABB: <b>23 597,99 ₽ (−71,8 %)</b></div>
+    </article>
+    <article class="card card-systeme">
+      <div class="card-top">
+        <h3>Systeme Electric</h3>
+      </div>
+      <div class="card-total">31 727,60 <span>₽</span></div>
+      <div class="card-sub">итог по 20 позициям, включая аналоги</div>
+      <dl class="card-stats">
+        <div><dt>Точные позиции</dt><dd>19 / 20 — 28 778,48 ₽</dd></div>
+        <div><dt>Аналоги</dt><dd>1 — 2 949,12 ₽</dd></div>
+        <div><dt>В наличии</dt><dd>20 / 20</dd></div>
+        <div><dt>Покрытие</dt><dd><b>20 / 20</b></dd></div>
+      </dl>
+      <div class="card-delta neg">Дельта к ABB: <b>1 154,51 ₽ (−3,5 %)</b></div>
+    </article></div>
+<div class="legend">
+  <span><i class="dot" style="background:var(--green)"></i>подтверждено — точный артикул, цена, продавец</span>
+  <span><i class="dot" style="background:var(--amber)"></i>под заказ — точный артикул, остатка нет</span>
+  <span><i class="dot" style="background:var(--violet)"></i>аналог — есть отклонение по параметрам или бренду</span>
+  <span><i class="dot" style="background:var(--red)"></i>нет — позиции нет в shop220</span>
+</div>
+<p class="section-note">Итог карточки — сумма всех 20 строк с подтверждённой ценой, включая аналоги. «Точные позиции» — без отклонений, включая строки «под заказ». Дельта — к сумме ABB.</p>
+
+<h2><span class="num">2.</span>Сравнение по позициям</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Позиция</th><th>Требование</th><th>Кол-во</th>
+      <th>ABB</th><th>IEK</th><th>EKF</th><th>Systeme Electric</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th class="pos" scope="row"><span class="pos-no">1</span><span class="pos-id">Q1</span></th>
+      <td class="req">Автомат 2P, C40, 6 кА</td>
+      <td class="qty">1</td>
+      <td class="cell st-confirmed" data-label="ABB">
+          <div class="cell-model">ABB S202 C40</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">2CDS252001R0404</div>
+          <div class="cell-price">2 250,78 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 250,78 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/2cds252001r0404-avtomaticheskiy-vyklyuchatel-abb-2-polyusnyy-s202-c40.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK ВА47-60М 2P C40</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">MVA31-2-040-C</div>
+          <div class="cell-price">606,85 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">606,85 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mva31-2-040-c-avtomaticheskiy-vyklyuchatel-va-47-60m-2r-40a-6-ka-harakteristika-s-iek-avtomat.htm">карточка shop220</a>
+          
+        </td><td class="cell st-order" data-label="EKF">
+          <div class="cell-model">EKF ВА47-63 2P C40</div>
+          <div class="chip-row"><span class="chip">под заказ</span></div>
+          <div class="cell-art">mcb4763-6-2-40C-pro</div>
+          <div class="cell-price">475,36 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">475,36 ₽ за 1 шт</div>
+          <div class="cell-stock">под заказ</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mcb4763-6-2-40c-pro-avtomaticheskiy-vyklyuchatel-2p-40a-c-6ka-va-47-63-ekf-proxima-avtomat.htm">карточка shop220</a>
+          <div class="cell-note">остаток на карточке не показан</div>
+        </td><td class="cell st-confirmed" data-label="Systeme Electric">
+          <div class="cell-model">SE Systeme9 C40 2P</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">S9F22240</div>
+          <div class="cell-price">2 188,68 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 188,68 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/s9f22240-avtomaticheskiy-viklyuchatel-se-systeme9-s40a-2p-6ka.htm">карточка shop220</a>
+          
+        </td>
+    </tr><tr>
+      <th class="pos" scope="row"><span class="pos-no">2</span><span class="pos-id">QD1</span></th>
+      <td class="req">УЗО 2P, 63 А, 100 мА, тип A-S, селективное</td>
+      <td class="qty">1</td>
+      <td class="cell st-order" data-label="ABB">
+          <div class="cell-model">ABB F202 A S-63/0,1</div>
+          <div class="chip-row"><span class="chip">под заказ</span></div>
+          <div class="cell-art">2CSF202201R2630</div>
+          <div class="cell-price">12 769,30 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">12 769,30 ₽ за 1 шт</div>
+          <div class="cell-stock">под заказ</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/2csf202201r2630-uzo-abb-f202-a-s-63-01-2-h-polyusnoe-tip-a-s-selektivnoe-63a-100ma-2-modulya.htm">карточка shop220</a>
+          <div class="cell-note">остаток на карточке не показан</div>
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK ARMAT R10N 2P 63 А 100 мА A-S</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">AR-R10N-2-063AS100</div>
+          <div class="cell-price">6 413,13 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">6 413,13 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/ar-r10n-2-063as100-uzo-armat-vdt-r10n-2p-63a-100ma-tip-a-s-selektivnoe-iek.htm">карточка shop220</a>
+          
+        </td><td class="cell st-analog" data-label="EKF">
+          <div class="cell-model">EKF ВД-100N (S) 2P 63 А 100 мА AC-S</div>
+          <div class="chip-row"><span class="chip">аналог</span></div>
+          <div class="cell-art">E1026MS63100</div>
+          <div class="cell-price">2 874,38 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 874,38 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/e1026ms63100-uzo-ekf-proxima-vd-100n-s-2p-63a-100ma-tip-ac-selektivnoe-6ka-elektromehanicheskoe.htm">карточка shop220</a>
+          <div class="cell-note">отклонение — см. раздел «Аналоги»</div>
+        </td><td class="cell st-confirmed" data-label="Systeme Electric">
+          <div class="cell-model">SE Systeme9 2P 63 А 100 мА A-S</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">S9R28263</div>
+          <div class="cell-price">10 348,70 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">10 348,70 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/s9r28263-uzo-se-systeme9-elektromehanicheskoe-63a-100ma-tip-a-s-2p-selektivniy.htm">карточка shop220</a>
+          
+        </td>
+    </tr><tr>
+      <th class="pos" scope="row"><span class="pos-no">3</span><span class="pos-id">QV1</span></th>
+      <td class="req">Реле напряжения 40 А, 2 модуля</td>
+      <td class="qty">1</td>
+      <td class="cell st-confirmed" data-label="ABB">
+          <div class="cell-model">Новатек РН-240Т</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">3425600240т</div>
+          <div class="cell-price">2 949,12 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 949,12 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/3425600240t-odnofaznoe-rele-kontrolya-napryazheniya-rn-240t-40a-teplovoe-rele-na-din-reyku.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK РНТ-д 40 А, 2М</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">IVC21-1-40</div>
+          <div class="cell-price">2 959,04 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 959,04 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/ivc21-1-40-rele-napryazheniya-i-toka-rnt-d-odnofaznoe-36mm-2m-40a-iek.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="EKF">
+          <div class="cell-model">EKF RVb-40A</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">rvb-40a</div>
+          <div class="cell-price">1 159,68 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">1 159,68 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/rvb-40a-rele-napryazheniya-skvoznoe-podklyuchenie-rvb-40a-1no-260-275v-50gts-ekf-basic.htm">карточка shop220</a>
+          
+        </td><td class="cell st-analog" data-label="Systeme Electric">
+          <div class="cell-model">Новатек РН-240Т</div>
+          <div class="chip-row"><span class="chip">аналог</span></div>
+          <div class="cell-art">3425600240т</div>
+          <div class="cell-price">2 949,12 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 949,12 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/3425600240t-odnofaznoe-rele-kontrolya-napryazheniya-rn-240t-40a-teplovoe-rele-na-din-reyku.htm">карточка shop220</a>
+          <div class="cell-note">отклонение — см. раздел «Аналоги»</div>
+        </td>
+    </tr><tr>
+      <th class="pos" scope="row"><span class="pos-no">4</span><span class="pos-id">QD2</span></th>
+      <td class="req">УЗО 2P, 40 А, 30 мА, тип A</td>
+      <td class="qty">1</td>
+      <td class="cell st-confirmed" data-label="ABB">
+          <div class="cell-model">ABB F202 A-40/0,03</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">2CSF202101R1400</div>
+          <div class="cell-price">6 394,95 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">6 394,95 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/2csf202101r1400-uzo-abb-f202-a-40-003-2-h-polyusnoe-tip-a-40a-30ma-2-modulya.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK ВД1-63 2P 40 А 30 мА тип A</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">MDV11-2-040-030</div>
+          <div class="cell-price">2 126,05 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 126,05 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mdv11-2-040-030-uzo-vd1-63-2r-40a-30ma-tip-a-iek.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="EKF">
+          <div class="cell-model">EKF ВД-100N 2P 40 А 30 мА тип A</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">E1026MA4030</div>
+          <div class="cell-price">2 096,10 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 096,10 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/e1026ma4030-uzo-ekf-proxima-vd-100n-2p-40a-30ma-tip-a-6ka-elektromehanicheskoe.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="Systeme Electric">
+          <div class="cell-model">SE Systeme9 2P 40 А 30 мА тип A</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">S9R22240</div>
+          <div class="cell-price">5 352,75 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">5 352,75 ₽ за 1 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/s9r22240-uzo-se-systeme9-elektromehanicheskoe-40a-30ma-tip-a-2p.htm">карточка shop220</a>
+          
+        </td>
+    </tr><tr>
+      <th class="pos" scope="row"><span class="pos-no">5</span><span class="pos-id">QF1–QF3</span></th>
+      <td class="req">Автомат 1P, C10</td>
+      <td class="qty">3</td>
+      <td class="cell st-confirmed" data-label="ABB">
+          <div class="cell-model">ABB S201 C10</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">2CDS251001R0104</div>
+          <div class="cell-price">524,04 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">1 572,12 ₽ за 3 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/2cds251001r0104-avtomaticheskiy-vyklyuchatel-abb-1-polyusnyy-s201-c10.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK ВА47-60М 1P C10</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">MVA31-1-010-C</div>
+          <div class="cell-price">252,06 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">756,18 ₽ за 3 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mva31-1-010-c-avtomaticheskiy-vyklyuchatel-va-47-60m-1r-10a-6-ka-harakteristika-s-iek-avtomat.htm">карточка shop220</a>
+          
+        </td><td class="cell st-order" data-label="EKF">
+          <div class="cell-model">EKF ВА47-63 1P C10</div>
+          <div class="chip-row"><span class="chip">под заказ</span></div>
+          <div class="cell-art">mcb4763-6-1-10C-pro</div>
+          <div class="cell-price">192,26 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">576,78 ₽ за 3 шт</div>
+          <div class="cell-stock">под заказ</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mcb4763-6-1-10c-pro-avtomaticheskiy-vyklyuchatel-1p-10a-c-6ka-va-47-63-ekf-proxima-avtomat.htm">карточка shop220</a>
+          <div class="cell-note">остаток на карточке не показан</div>
+        </td><td class="cell st-confirmed" data-label="Systeme Electric">
+          <div class="cell-model">SE Systeme9 C10 1P</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">S9F22110</div>
+          <div class="cell-price">718,07 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 154,21 ₽ за 3 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/s9f22110-avtomaticheskiy-viklyuchatel-se-systeme9-s10a-1p-6ka.htm">карточка shop220</a>
+          
+        </td>
+    </tr><tr>
+      <th class="pos" scope="row"><span class="pos-no">6</span><span class="pos-id">QF4, QF14</span></th>
+      <td class="req">Автомат 1P, C6</td>
+      <td class="qty">2</td>
+      <td class="cell st-confirmed" data-label="ABB">
+          <div class="cell-model">ABB S201 C6</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">2CDS251001R0064</div>
+          <div class="cell-price">642,84 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">1 285,68 ₽ за 2 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/2cds251001r0064-avtomaticheskiy-vyklyuchatel-abb-1-polyusnyy-s201-c6.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK ВА47-60М 1P C6</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">MVA31-1-006-C</div>
+          <div class="cell-price">254,89 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">509,78 ₽ за 2 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mva31-1-006-c-avtomaticheskiy-vyklyuchatel-va-47-60m-1r-6a-6ka-harakteristika-s-iek-avtomat.htm">карточка shop220</a>
+          
+        </td><td class="cell st-order" data-label="EKF">
+          <div class="cell-model">EKF ВА47-63 1P C6</div>
+          <div class="chip-row"><span class="chip">под заказ</span></div>
+          <div class="cell-art">mcb4763-6-1-06C-pro</div>
+          <div class="cell-price">193,79 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">387,58 ₽ за 2 шт</div>
+          <div class="cell-stock">под заказ</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mcb4763-6-1-06c-pro-avtomaticheskiy-vyklyuchatel-1p-6a-c-6ka-va-47-63-ekf-proxima-avtomat.htm">карточка shop220</a>
+          <div class="cell-note">остаток на карточке не показан</div>
+        </td><td class="cell st-confirmed" data-label="Systeme Electric">
+          <div class="cell-model">SE Systeme9 C6 1P</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">S9F22106</div>
+          <div class="cell-price">777,55 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">1 555,10 ₽ за 2 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/s9f22106-avtomaticheskiy-viklyuchatel-se-systeme9-s6a-1p-6ka.htm">карточка shop220</a>
+          
+        </td>
+    </tr><tr>
+      <th class="pos" scope="row"><span class="pos-no">7</span><span class="pos-id">QF5–QF13, QF16, QF17</span></th>
+      <td class="req">Автомат 1P, C16</td>
+      <td class="qty">11</td>
+      <td class="cell st-confirmed" data-label="ABB">
+          <div class="cell-model">ABB S201 C16</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">2CDS251001R0164</div>
+          <div class="cell-price">514,56 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">5 660,16 ₽ за 11 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/2cds251001r0164-avtomaticheskiy-vyklyuchatel-abb-1-polyusnyy-s201-c16.htm">карточка shop220</a>
+          
+        </td><td class="cell st-confirmed" data-label="IEK">
+          <div class="cell-model">IEK ВА47-60М 1P C16</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">MVA31-1-016-C</div>
+          <div class="cell-price">243,16 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">2 674,76 ₽ за 11 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mva31-1-016-c-avtomaticheskiy-vyklyuchatel-va-47-60m-1r-16a-6-ka-harakteristika-s-iek-avtomat.htm">карточка shop220</a>
+          
+        </td><td class="cell st-order" data-label="EKF">
+          <div class="cell-model">EKF ВА47-63 1P C16</div>
+          <div class="chip-row"><span class="chip">под заказ</span></div>
+          <div class="cell-art">mcb4763-6-1-16C-pro</div>
+          <div class="cell-price">155,84 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">1 714,24 ₽ за 11 шт</div>
+          <div class="cell-stock">под заказ</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/mcb4763-6-1-16c-pro-avtomaticheskiy-vyklyuchatel-1p-16a-c-6ka-va-47-63-ekf-proxima-avtomat.htm">карточка shop220</a>
+          <div class="cell-note">остаток на карточке не показан</div>
+        </td><td class="cell st-confirmed" data-label="Systeme Electric">
+          <div class="cell-model">SE Systeme9 C16 1P</div>
+          <div class="chip-row"><span class="chip">подтверждено</span></div>
+          <div class="cell-art">S9F22116</div>
+          <div class="cell-price">652,64 ₽<span class="unit">/шт</span></div>
+          <div class="cell-sum">7 179,04 ₽ за 11 шт</div>
+          <div class="cell-stock">в наличии</div>
+          <div class="cell-seller">ООО «Шоп220» (shop220.ru)</div>
+          <a class="cell-link" href="https://shop220.ru/s9f22116-avtomaticheskiy-viklyuchatel-se-systeme9-s16a-1p-6ka.htm">карточка shop220</a>
+          
+        </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><th class="foot-lab" colspan="3">Итого по 20 позициям</th><td class="foot-sum">32 882,11 ₽</td><td class="foot-sum">16 045,79 ₽</td><td class="foot-sum">9 284,12 ₽</td><td class="foot-sum">31 727,60 ₽</td></tr>
+  </tfoot>
+</table>
+</div>
+
+<h2><span class="num">3.</span>Аналоги и отклонения</h2>
+<p class="section-note">В основной итог аналоги включены отдельной строкой и отдельно посчитаны в карточках. Молча точной позицией не считаются.</p>
+<div class="devs">
+<table>
+  <thead><tr><th>Бренд</th><th>Позиция</th><th>Модель / артикул</th><th>Тип</th><th>Отличие от требования</th><th>Цена</th></tr></thead>
+  <tbody><tr>
+      <td>EKF</td><td>QD1</td>
+      <td>EKF ВД-100N (S) 2P 63 А 100 мА AC-S<div class="small">E1026MS63100</div></td>
+      <td><span class="chip chip-analog">аналог</span></td>
+      <td>Тип AC-S вместо требуемого A-S: не реагирует на пульсирующий постоянный ток утечки. Тип A-S в линейке EKF (ВД-100/ВД-100N) отсутствует — в каталоге только AC-S.</td>
+      <td class="num">2 874,38 ₽</td>
+    </tr><tr>
+      <td>Systeme Electric</td><td>QV1</td>
+      <td>Новатек РН-240Т<div class="small">3425600240т</div></td>
+      <td><span class="chip chip-analog">аналог</span></td>
+      <td>У Systeme Electric нет модульного реле контроля напряжения 40 А; взят проектный Novatek РН-240Т. Отклонение — бренд, параметры соответствуют.</td>
+      <td class="num">2 949,12 ₽</td>
+    </tr><tr>
+      <td>EKF</td><td>QV1</td>
+      <td>EKF RVb-40A<div class="small">rvb-40a</div></td>
+      <td><span class="chip chip-note">упрощение</span></td>
+      <td>Соответствует требованию 40 А / 2 модуля, но без дисплея, контроля тока и регулировки порогов (фиксированные 165–275 В). Novatek РН-240Т имеет регулировку 160–290 В и контроль тока.</td>
+      <td class="num">1 159,68 ₽</td>
+    </tr><tr>
+      <td>EKF</td><td>Q1, QF1–QF17</td>
+      <td>EKF ВА47-63 (6 кА)<div class="small">mcb4763-6-*</div></td>
+      <td><span class="chip chip-order">под заказ</span></td>
+      <td>Вся линейка 6 кА — под заказ. В наличии только ВА47-29 4,5 кА: Q1 mcb4729-2-40C — 288,07 ₽, 1P — 124,58–147,10 ₽. Замена снижает отключающую способность с 6 до 4,5 кА.</td>
+      <td class="num">—</td>
+    </tr><tr>
+      <td>IEK, EKF</td><td>QF1–QF17</td>
+      <td>ряд 6 кА<div class="small">MVA31-1-*, mcb4763-6-1-*</div></td>
+      <td><span class="chip chip-note">методика</span></td>
+      <td>Для QF выбран ряд 6 кА, как у ABB S201. У IEK и EKF есть более дешёвые 4,5 кА в наличии (IEK MVA20-1-016-C — 175,69 ₽; EKF mcb4729-1-16C — 124,58 ₽), но это снижение отключающей способности.</td>
+      <td class="num">—</td>
+    </tr></tbody>
+</table>
+</div>
+
+<h2><span class="num">4.</span>Не найдено в shop220</h2>
+<div class="empty">
+  <p><b>Позиций, отсутствующих в shop220, нет:</b> все 20 строк закрыты по каждому из четырёх брендов — 20 из 20.</p>
+  <p>Отдельно по брендам, а не по магазину:</p>
+  <ul>
+    <li><b>EKF</b> — нет УЗО типа A-S 63 А / 100 мА. В линейке ВД-100 и ВД-100N только тип AC-S, он предложен как аналог. Требуемый тип A-S у бренда отсутствует.</li>
+    <li><b>Systeme Electric</b> — нет модульного реле контроля напряжения 40 А на 2 модуля; взят проектный Novatek РН-240Т (аналог).</li>
+    <li><b>ABB</b> — QD1 F202 A S-63/0,1 есть в каталоге, но под заказ: цена подтверждена, остатка нет.</li>
+  </ul>
+</div>
+
+<h2><span class="num">5.</span>Что требует решения</h2>
+<div class="empty">
+  <ul>
+    <li><b>EKF, QD1:</b> тип AC-S вместо A-S. Для квартиры с импульсными блоками питания и инверторной техникой это существенное упрощение — тип A обязателен по проекту. Если EKF выбран как основной вариант, QD1 лучше взять другого бренда.</li>
+    <li><b>EKF, автоматы:</b> вся линейка 6 кА (ВА47-63) под заказ. В наличии только ВА47-29 4,5 кА: Q1 — 288,07 ₽, 1P — 124,58–147,10 ₽. Замена снижает отключающую способность.</li>
+    <li><b>Systeme Electric, QV1:</b> реле другого бренда. Формально допустимо, но в спецификации появится позиция не Systeme Electric.</li>
+    <li><b>Все бренды, QF C16:</b> нужно 11 шт; поштучный остаток на карточках не показан — подтвердить количество при заказе.</li>
+    <li><b>ABB, QD1:</b> под заказ, цена 12 769,30 ₽ — самая дорогая строка корзины.</li>
+  </ul>
+</div>
+
+<footer>
+  <p><b>Методика.</b> Состав и количества — по заданию на сравнение (20 позиций). Цены, наличие и артикулы сняты с карточек shop220.ru 17.12.2026, регион Москва, розница с НДС. Для каждой позиции проверены бренд-производитель и продавец: все строки продаёт ООО «Шоп220», маркетплейс-продавцов и ИП в выборке нет.</p>
+  <p><b>Статусы.</b> «Подтверждено» — точная модель и артикул, цена и продавец подтверждены, товар в наличии. «Под заказ» — точная модель, цена подтверждена, остатка нет. «Аналог» — ближайшая позиция с отклонением по типу УЗО, бренду или функциям; отклонение описано. «Нет» — позиция в магазине не найдена; таких строк нет.</p>
+  <p><b>Ограничения.</b> Цены розничные, без учёта скидок для юрлиц и стоимости доставки. Наличие и цена могут измениться после даты проверки. Количество на складе по карточкам не раскрывается. Снимок данных — <code>рабочие/закупка/сравнение_4_брендов.json</code>.</p>
+  <p>Источник: shop220.ru, карточки товаров (ссылки в таблице). Дата: 17.12.2026.</p>
+</footer>
+
+</div>
+</body>
+</html>

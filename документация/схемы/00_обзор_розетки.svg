@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="1242" viewBox="0 0 580 1242">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="580" height="1242" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">ЩР-1 — розеточные группы</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">10 групп · 29 розеток · QD2 30 мА · групповые автоматы 1P</text>
+<line x1="40" y1="78" x2="540" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,646 292,646 292,142 330,142" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,254 330,254" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,366 330,366" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,478 330,478" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,590 330,590" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,702 330,702" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,814 330,814" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,926 330,926" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,1038 330,1038" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="250,646 292,646 292,1150 330,1150" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="594" width="210" height="104" rx="10" fill="#E6F4EA" stroke="#1E7B34" stroke-width="2.0"/>
+<text x="145" y="631" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#14532D" text-anchor="middle">
+<tspan x="145" dy="0">QD2</tspan>
+<tspan x="145" dy="20">2P 40 А</tspan>
+<tspan x="145" dy="20">30 мА, тип A</tspan>
+</text>
+<rect x="330" y="100" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр5 · 16A</tspan>
+<tspan x="435" dy="20">5 роз.</tspan>
+</text>
+<rect x="330" y="212" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр6 · 16A</tspan>
+<tspan x="435" dy="20">1 вывод</tspan>
+</text>
+<rect x="330" y="324" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="361" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр7 · 16A</tspan>
+<tspan x="435" dy="20">1 роз.</tspan>
+</text>
+<rect x="330" y="436" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="473" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр8 · 16A</tspan>
+<tspan x="435" dy="20">1 роз.</tspan>
+</text>
+<rect x="330" y="548" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="585" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр9 · 16A</tspan>
+<tspan x="435" dy="20">2 роз.</tspan>
+</text>
+<rect x="330" y="660" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="697" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр10 · 16A</tspan>
+<tspan x="435" dy="20">4 роз.</tspan>
+</text>
+<rect x="330" y="772" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="809" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр11 · 16A</tspan>
+<tspan x="435" dy="20">2 роз.</tspan>
+</text>
+<rect x="330" y="884" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="921" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр12 · 16A</tspan>
+<tspan x="435" dy="20">4 роз.</tspan>
+</text>
+<rect x="330" y="996" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="1033" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр13 · 16A</tspan>
+<tspan x="435" dy="20">6 роз.</tspan>
+</text>
+<rect x="330" y="1108" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="435" y="1145" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="435" dy="0">Гр16 · 16A</tspan>
+<tspan x="435" dy="20">3 роз. + T1</tspan>
+</text>
+<text x="40" y="1224" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Все группы под QD2 30 мА. Длины и трассы — по факту.</text>
+</svg>

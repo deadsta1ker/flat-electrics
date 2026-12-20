@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЩР-1 — инструкция по сборке щита</title>
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6770; --line:#dfe5ec; --bg:#f4f6f9;
+    --blue:#1f4e79; --blue-bg:#e8f0fe; --green:#1e7b34; --green-bg:#e6f4ea;
+    --amber:#b26a00; --amber-bg:#fff4e5; --red:#b00020; --red-bg:#fdecea;
+    --gray-bg:#f7f8fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .page{max-width:1020px;margin:0 auto;background:#fff;padding:44px 52px 60px;
+        box-shadow:0 2px 24px rgba(31,42,55,.08)}
+  header{border-bottom:3px solid var(--blue);padding-bottom:18px;margin-bottom:26px}
+  .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:30px;line-height:1.2;margin:6px 0 8px}
+  .lead{color:var(--muted);margin:0}
+  h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 8px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:4px 0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .chip{background:var(--gray-bg);border:1px solid var(--line);border-radius:999px;
+        padding:5px 12px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  nav.toc{background:var(--gray-bg);border:1px solid var(--line);border-radius:10px;
+          padding:18px 22px;margin:24px 0 8px}
+  nav.toc h2{border:0;margin:0 0 10px;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  nav.toc ol{margin-left:18px;columns:2;column-gap:36px}
+  nav.toc a{color:var(--blue);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  .callout{border-radius:8px;padding:14px 18px;margin:16px 0;border-left:5px solid}
+  .callout .t{font-weight:700;margin-bottom:4px}
+  .warn{background:var(--amber-bg);border-color:var(--amber)}
+  .danger{background:var(--red-bg);border-color:var(--red)}
+  .info{background:var(--blue-bg);border-color:var(--blue)}
+  .ok{background:var(--green-bg);border-color:var(--green)}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin:26px 0;
+        break-inside:avoid;page-break-inside:avoid}
+  .num{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+  .step h2{margin:2px 0 8px;border:0;padding:0;font-size:21px}
+  .step .body{min-width:0}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f2f5f9;font-weight:600}
+  td.c,th.c{text-align:center;white-space:nowrap}
+  .tbl-wrap{overflow-x:auto}
+  code{background:#f2f5f9;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+  figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+  figure svg{display:block;width:100%;height:auto}
+  figure img.realistic{display:block;width:100%;height:auto;border-radius:7px;background:#e5e7e8}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .check input{margin-top:5px;width:16px;height:16px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfcfd}
+  .card h3{margin:0 0 6px}
+  .small{font-size:13px;color:var(--muted)}
+  .footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);
+          font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
+  @media (max-width:760px){
+    .page{padding:24px 18px}
+    nav.toc ol{columns:1}
+    .cols2{grid-template-columns:1fr}
+    .step{grid-template-columns:36px 1fr;gap:10px}
+    .num{width:36px;height:36px;font-size:16px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;max-width:none;padding:0}
+    nav.toc{break-inside:avoid}
+    figure{break-inside:avoid}
+    .callout{break-inside:avoid}
+  }
+  @page{size:A4;margin:14mm}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="kicker">Электромонтаж квартиры · рабочая инструкция</div>
+  <h1>ЩР-1 — пошаговая сборка квартирного щита</h1>
+  <p class="lead">Корпус Ruvinil TUSO 36 (3×12) · 16 активных групп · сборка по утверждённой компоновке
+  <a href="03_план_щита.md">03_план_щита.md</a> §7 и спецификации <a href="07_спецификация.md">07_спецификация.md</a>.</p>
+  <div class="meta">
+    <span class="chip">Ввод: <b>1 фаза, C40, 3×10</b></span>
+    <span class="chip">Группы: <b>16</b></span>
+    <span class="chip">Модулей: <b>24 из 36</b></span>
+    <span class="chip">Резерв: <b>12 (33 %)</b></span>
+    <span class="chip">Дата: <b>17.12.2026</b></span>
+  </div>
+</header>
+
+<div class="callout danger">
+  <div class="t">Перед началом — снять напряжение</div>
+  Вводной автомат C40 в квартирном щите не является отключающим устройством для работ: питание снимается
+  в этажном (коридорном) щите. Проверить отсутствие напряжения на вводе указателем/мультиметром,
+  вывесить плакат «Не включать — работают люди». Все работы по сборке — при снятом напряжении.
+  Тесты УЗО и реле напряжения выполняются только после подачи питания.
+</div>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Проверка комплектации</a></li>
+    <li><a href="#s2">Корпус, рейки, шины</a></li>
+    <li><a href="#s3">Рейка 1 — ввод и защита</a></li>
+    <li><a href="#s4">Рейка 2 — группы 5–13</a></li>
+    <li><a href="#s5">Рейка 3 — группы 14, 16, 17</a></li>
+    <li><a href="#s6">Шины N и PE</a></li>
+    <li><a href="#s7">Силовая разводка L</a></li>
+    <li><a href="#s8">Ввод и цепь Q1 → QD1 → QV1 → QD2</a></li>
+    <li><a href="#s9">Групповые линии и маркировка</a></li>
+    <li><a href="#s10">Проверки и пуск</a></li>
+    <li><a href="#check">Чек-лист приёмки</a></li>
+    <li><a href="#errors">Типовые ошибки</a></li>
+    <li><a href="#appendix">Приложение: состав щита</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. Проверка комплектации</h2>
+<div class="step">
+  <div class="num">1</div>
+  <div class="body">
+    <h2>Разложить и сверить аппараты</h2>
+    <p>Разложить аппараты по рейкам согласно компоновке, сверить артикулы с корзиной. Не устанавливать
+    на рейку до сверки: перепутанные номиналы потом ищутся хуже, чем раскладываются сейчас.</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Поз.</th><th>Аппарат</th><th>Модель / артикул</th><th class="c">Кол-во</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>Q1</td><td>Вводной автомат, 2P, C40</td><td>ABB S202 C40 · 2CDS252001R0404</td><td class="c">1</td><td>в наличии</td></tr>
+        <tr><td>QD1</td><td>Противопожарное УЗО, 2P, 100 мА, A-S, 63 А</td><td>ABB F202 A S-63/0,1 · 2CSF202201R2630</td><td class="c">1</td><td><b>под заказ</b></td></tr>
+        <tr><td>QV1</td><td>Реле напряжения, 2M</td><td>Новатек РН-240Т · 3425600240т</td><td class="c">1</td><td>в наличии</td></tr>
+        <tr><td>QD2</td><td>Групповое УЗО, 2P, 40 А, 30 мА, A</td><td>ABB F202 A-40/0,03 · 2CSF202101R1400</td><td class="c">1</td><td>в наличии</td></tr>
+        <tr><td>QF1–QF3</td><td>Автомат 1P, C10</td><td>ABB S201 C10 · 2CDS251001R0104</td><td class="c">4</td><td>3 + 1 запас</td></tr>
+        <tr><td>QF4, QF14</td><td>Автомат 1P, C6</td><td>ABB S201 C6 · 2CDS251001R0064</td><td class="c">2</td><td>в наличии</td></tr>
+        <tr><td>QF5–QF13, QF16, QF17</td><td>Автомат 1P, C16</td><td>ABB S201 C16 · 2CDS251001R0164</td><td class="c">11</td><td>в наличии</td></tr>
+        <tr><td>—</td><td>Гребёнка L, ряд 1, 4 модуля</td><td>ABB PS1/4 · 2CDL210001R1004</td><td class="c">1</td><td>проверить</td></tr>
+        <tr><td>—</td><td>Гребёнка L, ряд 2, 9 модулей</td><td>ABB PS1/9 · 2CDL210001R1009</td><td class="c">1</td><td>проверить</td></tr>
+        <tr><td>—</td><td>Гребёнка L, ряд 3, 3 модуля</td><td>ABB PS1/3 · 2CDL210001R1003</td><td class="c">1</td><td>проверить</td></tr>
+        <tr><td>—</td><td>Вводная клемма гребёнки, изогнутая</td><td>TDM SQ0818-0001 · 100–125 А, 4–25 мм²</td><td class="c">3</td><td>проверить</td></tr>
+        <tr><td>—</td><td>Шина N, 24 подключения</td><td>ИЭК YNN10-812-24C2-K07</td><td class="c">1</td><td>в наличии</td></tr>
+        <tr><td>—</td><td>Шина PE, 24 подключения</td><td>EKF sn0-125-24-k</td><td class="c">1</td><td>в наличии</td></tr>
+        <tr><td>—</td><td>Провод ПуГВнг(А)-LS 1×6: L / N / PE</td><td>ККЗ · чёрный / синий / жёлто-зелёный</td><td class="c">по 3 м</td><td>в наличии</td></tr>
+        <tr><td>—</td><td>НШВИ 6,0-12</td><td>EKF · nhvi-6.0-12, 50 шт</td><td class="c">1 уп.</td><td>в наличии</td></tr>
+        <tr><td>—</td><td>Маркировка, стяжки, изолента, карман A4</td><td>0–9 2,5 мм, клипсы 15 мм, МКН 1,5/2,5/4</td><td class="c">компл.</td><td>в наличии</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout warn">
+      <div class="t">Если QD1 задерживается</div>
+      Допустимая замена до поставки ABB: SE Systeme9 <code>S9R28263</code> (63 А / 100 мА, тип A-S).
+      EKF <code>E1026MS63100</code> — бюджет, тип AC-S: для противопожарного УЗО допустимо, но тип A предпочтительнее.
+      Номинал и селективность к QD2 30 мА сохраняются.
+    </div>
+  </div>
+</div>
+
+<h2 id="s2">2. Корпус, рейки, шины</h2>
+<div class="step">
+  <div class="num">2</div>
+  <div class="body">
+    <h2>Подготовить корпус</h2>
+    <ol>
+      <li>Снять дверцу и декоративную рамку, вынуть монтажные вставки.</li>
+      <li>Проверить крепление корпуса в нише; при необходимости — поджать лапки. Размеры и способ
+      посадки — по паспорту Ruvinil и по месту.</li>
+      <li>Установить три DIN-рейки по 12 модулей (обычно в комплекте корпуса). Проверить, что рейки
+      держат аппараты и не люфтуют.</li>
+      <li>Установить шины: <b>N</b> — ИЭК YNN10-812-24C2-K07, <b>PE</b> — EKF sn0-125-24-k. N — на
+      изолирующем держателе, PE — на корпусе/держателе по конструкции.</li>
+      <li>Ввести кабель 3×10 через сальник/ввод корпуса, оставить запас жил 150–200 мм.</li>
+      <li>Заглушки (заглушки модулей) — на все свободные позиции после монтажа.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Компоновка щита ЩР-1 по трём рейкам">
+        <rect width="900" height="400" fill="#fff"/>
+        <!-- подписи реек -->
+        <text x="12" y="98" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2a37">Рейка 1</text>
+        <text x="12" y="114" font-family="Arial, sans-serif" font-size="11" fill="#5b6770">модули 1–12</text>
+        <text x="12" y="198" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2a37">Рейка 2</text>
+        <text x="12" y="214" font-family="Arial, sans-serif" font-size="11" fill="#5b6770">модули 1–12</text>
+        <text x="12" y="298" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2a37">Рейка 3</text>
+        <text x="12" y="314" font-family="Arial, sans-serif" font-size="11" fill="#5b6770">модули 1–12</text>
+
+        <!-- рейки -->
+        <line x1="112" y1="136" x2="868" y2="136" stroke="#c3cdd8" stroke-width="6"/>
+        <line x1="112" y1="236" x2="868" y2="236" stroke="#c3cdd8" stroke-width="6"/>
+        <line x1="112" y1="336" x2="868" y2="336" stroke="#c3cdd8" stroke-width="6"/>
+
+        <!-- Рейка 1 -->
+        <g font-family="Arial, sans-serif" text-anchor="middle">
+          <rect x="120" y="70" width="120" height="64" rx="6" fill="#e8f0fe" stroke="#1f4e79" stroke-width="1.6"/>
+          <text x="180" y="98" font-size="14" font-weight="700" fill="#1f4e79">Q1</text>
+          <text x="180" y="116" font-size="11" fill="#1f4e79">C40 · 2P</text>
+
+          <rect x="244" y="70" width="120" height="64" rx="6" fill="#e6f4ea" stroke="#1e7b34" stroke-width="1.6"/>
+          <text x="304" y="98" font-size="14" font-weight="700" fill="#14532d">QD1</text>
+          <text x="304" y="116" font-size="11" fill="#14532d">100 мА · A-S</text>
+
+          <rect x="368" y="70" width="120" height="64" rx="6" fill="#fff4e5" stroke="#b26a00" stroke-width="1.6"/>
+          <text x="428" y="98" font-size="14" font-weight="700" fill="#7a4a00">QV1</text>
+          <text x="428" y="116" font-size="11" fill="#7a4a00">РН-240Т</text>
+
+          <rect x="492" y="70" width="120" height="64" rx="6" fill="#e6f4ea" stroke="#1e7b34" stroke-width="1.6"/>
+          <text x="552" y="98" font-size="14" font-weight="700" fill="#14532d">QD2</text>
+          <text x="552" y="116" font-size="11" fill="#14532d">30 мА · A</text>
+
+          <rect x="616" y="70" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="645" y="98" font-size="12" font-weight="700" fill="#1f2a37">QF1</text>
+          <text x="645" y="114" font-size="10" fill="#41576f">C10</text>
+
+          <rect x="678" y="70" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="707" y="98" font-size="12" font-weight="700" fill="#1f2a37">QF2</text>
+          <text x="707" y="114" font-size="10" fill="#41576f">C10</text>
+
+          <rect x="740" y="70" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="769" y="98" font-size="12" font-weight="700" fill="#1f2a37">QF3</text>
+          <text x="769" y="114" font-size="10" fill="#41576f">C10</text>
+
+          <rect x="802" y="70" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="831" y="98" font-size="12" font-weight="700" fill="#1f2a37">QF4</text>
+          <text x="831" y="114" font-size="10" fill="#41576f">C6</text>
+        </g>
+
+        <!-- Рейка 2 -->
+        <g font-family="Arial, sans-serif" text-anchor="middle">
+          <rect x="120" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="149" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF5</text><text x="149" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="182" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="211" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF6</text><text x="211" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="244" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="273" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF7</text><text x="273" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="306" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="335" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF8</text><text x="335" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="368" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="397" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF9</text><text x="397" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="430" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="459" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF10</text><text x="459" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="492" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="521" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF11</text><text x="521" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="554" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="583" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF12</text><text x="583" y="214" font-size="10" fill="#41576f">C16</text>
+          <rect x="616" y="170" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="645" y="198" font-size="12" font-weight="700" fill="#1f2a37">QF13</text><text x="645" y="214" font-size="10" fill="#41576f">C16</text>
+
+          <rect x="678" y="170" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="707" y="206" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="740" y="170" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="769" y="206" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="802" y="170" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="831" y="206" font-size="11" fill="#7a828a">резерв</text>
+        </g>
+
+        <!-- Рейка 3 -->
+        <g font-family="Arial, sans-serif" text-anchor="middle">
+          <rect x="120" y="270" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="149" y="298" font-size="12" font-weight="700" fill="#1f2a37">QF14</text><text x="149" y="314" font-size="10" fill="#41576f">C6</text>
+          <rect x="182" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="211" y="298" font-size="10" fill="#7a828a">резерв</text>
+          <text x="211" y="312" font-size="9" fill="#7a828a">Гр15 → Гр16</text>
+          <rect x="244" y="270" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="273" y="298" font-size="12" font-weight="700" fill="#1f2a37">QF16</text><text x="273" y="314" font-size="10" fill="#41576f">C16</text>
+          <rect x="306" y="270" width="58" height="64" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.4"/>
+          <text x="335" y="298" font-size="12" font-weight="700" fill="#1f2a37">QF17</text><text x="335" y="314" font-size="10" fill="#41576f">C16</text>
+
+          <rect x="368" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="397" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="430" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="459" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="492" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="521" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="554" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="583" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="616" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="645" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="678" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="707" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="740" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="769" y="306" font-size="11" fill="#7a828a">резерв</text>
+          <rect x="802" y="270" width="58" height="64" rx="6" fill="#f7f8fa" stroke="#a9b4c0" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="831" y="306" font-size="11" fill="#7a828a">резерв</text>
+        </g>
+
+        <text x="120" y="362" font-family="Arial, sans-serif" font-size="12" fill="#5b6770">
+          Занято 24 модуля · резерв 12 (33 %) · QF15 не устанавливается: Гр15 объединена с Гр16
+        </text>
+      </svg>
+      <figcaption>Рис. 1. Компоновка ЩР-1 по рейкам. Порядок слева направо соответствует
+      <a href="03_план_щита.md">03_план_щита.md</a> §7.</figcaption>
+      <div class="legend">
+        <span><i style="background:#e8f0fe;border:1px solid #1f4e79"></i>вводной автомат</span>
+        <span><i style="background:#e6f4ea;border:1px solid #1e7b34"></i>УЗО</span>
+        <span><i style="background:#fff4e5;border:1px solid #b26a00"></i>реле напряжения</span>
+        <span><i style="background:#eef3fa;border:1px solid #41576f"></i>групповой автомат</span>
+        <span><i style="background:#f7f8fa;border:1px dashed #a9b4c0"></i>резерв</span>
+      </div>
+    </figure>
+  </div>
+</div>
+
+<h2 id="s3">3. Рейка 1 — ввод и защита</h2>
+<div class="step">
+  <div class="num">3</div>
+  <div class="body">
+    <h2>Поставить Q1, QD1, QV1, QD2 и QF1–QF4</h2>
+    <p>Порядок слева направо — как в компоновке. Защёлкнуть каждый аппарат на рейку до щелчка,
+    проверить, что он не сдвигается и не выпадает при нажатии на рычаг.</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="c">Поз.</th><th>Устройство</th><th>Параметры</th><th class="c">Мод.</th><th>Назначение</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1–2</td><td>Q1 — ABB S202 C40</td><td>2P, 40 А, C</td><td class="c">2</td><td>ввод</td></tr>
+        <tr><td class="c">3–4</td><td>QD1 — ABB F202 A S-63/0,1</td><td>2P, 100 мА, A-S, 63 А</td><td class="c">2</td><td>противопожарное УЗО</td></tr>
+        <tr><td class="c">5–6</td><td>QV1 — Новатек РН-240Т</td><td>реле напряжения, 40 А</td><td class="c">2</td><td>защита от перенапряжения</td></tr>
+        <tr><td class="c">7–8</td><td>QD2 — ABB F202 A-40/0,03</td><td>2P, 40 А, 30 мА, A</td><td class="c">2</td><td>групповое УЗО</td></tr>
+        <tr><td class="c">9</td><td>QF1 — ABB S201 C10</td><td>1P, 10 А</td><td class="c">1</td><td>освещение кухни</td></tr>
+        <tr><td class="c">10</td><td>QF2 — ABB S201 C10</td><td>1P, 10 А</td><td class="c">1</td><td>освещение комнат</td></tr>
+        <tr><td class="c">11</td><td>QF3 — ABB S201 C10</td><td>1P, 10 А</td><td class="c">1</td><td>освещение санузла</td></tr>
+        <tr><td class="c">12</td><td>QF4 — ABB S201 C6</td><td>1P, 6 А</td><td class="c">1</td><td>освещение над дверью</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout info">
+      <div class="t">Порядок цепи не менять</div>
+      Q1 → QD1 → QV1 → QD2. Реле напряжения стоит <b>после</b> противопожарного УЗО и <b>до</b> группового:
+      так оно защищает всю квартиру, а QD2 остаётся последним перед группами.
+    </div>
+  </div>
+</div>
+
+<h2 id="s4">4. Рейка 2 — группы 5–13</h2>
+<div class="step">
+  <div class="num">4</div>
+  <div class="body">
+    <h2>Автоматы QF5–QF13 и резерв</h2>
+    <p>Девять автоматов подряд с 1-й по 9-ю позицию, позиции 10–12 — резерв под заглушки.</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="c">Поз.</th><th>Автомат</th><th>Группа</th><th>Назначение</th><th>Кабель</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>QF5 · C16</td><td>Гр5</td><td>розетки рабочей зоны кухни</td><td>3×2,5</td></tr>
+        <tr><td class="c">2</td><td>QF6 · C16</td><td>Гр6</td><td>варочная панель AEG HRB32310CB</td><td>3×4</td></tr>
+        <tr><td class="c">3</td><td>QF7 · C16</td><td>Гр7</td><td>духовой шкаф</td><td>3×4</td></tr>
+        <tr><td class="c">4</td><td>QF8 · C16</td><td>Гр8</td><td>СВЧ</td><td>3×2,5</td></tr>
+        <tr><td class="c">5</td><td>QF9 · C16</td><td>Гр9</td><td>холодильник, ПММ</td><td>3×2,5</td></tr>
+        <tr><td class="c">6</td><td>QF10 · C16</td><td>Гр10</td><td>розетки зоны ТВ, блок над диваном</td><td>3×2,5</td></tr>
+        <tr><td class="c">7</td><td>QF11 · C16</td><td>Гр11</td><td>розетки спальной зоны</td><td>3×2,5</td></tr>
+        <tr><td class="c">8</td><td>QF12 · C16</td><td>Гр12</td><td>розетки рабочего места</td><td>3×2,5</td></tr>
+        <tr><td class="c">9</td><td>QF13 · C16</td><td>Гр13</td><td>розетки прихожей, пылесос</td><td>3×2,5</td></tr>
+        <tr><td class="c">10–12</td><td>—</td><td>—</td><td>резерв</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<h2 id="s5">5. Рейка 3 — группы 14, 16, 17</h2>
+<div class="step">
+  <div class="num">5</div>
+  <div class="body">
+    <h2>Автоматы QF14, QF16, QF17</h2>
+    <p>На второй позиции — резерв: Гр15 объединена с Гр16, автомат QF15 не устанавливается.
+    Позиции 5–12 — резерв.</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="c">Поз.</th><th>Автомат</th><th>Группа</th><th>Назначение</th><th>Кабель</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>QF14 · C6</td><td>Гр14</td><td>подсветка шкафов (коридор + рабочая зона)</td><td>3×1,5</td></tr>
+        <tr><td class="c">2</td><td>—</td><td>Гр15</td><td>резерв; объединена с Гр16</td><td>—</td></tr>
+        <tr><td class="c">3</td><td>QF16 · C16</td><td>Гр16</td><td>санузел: стиральная, розетки, тёплый пол</td><td>3×2,5</td></tr>
+        <tr><td class="c">4</td><td>QF17 · C16</td><td>Гр17</td><td>кондиционер</td><td>3×2,5</td></tr>
+        <tr><td class="c">5–12</td><td>—</td><td>—</td><td>резерв</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout warn">
+      <div class="t">Гр16 на границе</div>
+      Санузел: стиральная, розетки, тёплый пол и полотенцесушитель на одной линии 16 А —
+      при полной нагрузке 4,16 кВт / 18,1 А. Собрать как есть по утверждённому решению;
+      при возможности выделить стиральную отдельной линией с дифом 16 А / 30 мА (см. «в корзину»).
+    </div>
+  </div>
+</div>
+
+<h2 id="s6">6. Шины N и PE</h2>
+<div class="step">
+  <div class="num">6</div>
+  <div class="body">
+    <h2>Смонтировать и запитать шины</h2>
+    <ul>
+      <li><b>Шина N</b> — ИЭК YNN10-812-24C2-K07, 24 подключения. Питание — с выхода QD2
+      (нейтральный полюс), провод ПуГВнг(А)-LS 1×6 синий, НШВИ 6,0-12.</li>
+      <li><b>Шина PE</b> — EKF sn0-125-24-k. Питание — от вводного кабеля 3×10 напрямую,
+      <b>не через УЗО</b>, провод 1×6 жёлто-зелёный.</li>
+      <li>N и PE в щите <b>не объединять</b>: разделение PEN выполнено на вводе (TN-C-S),
+      повторное соединение после QD1/QD2 недопустимо.</li>
+      <li>Подписать шины «N» и «PE» с обеих сторон; проверить, что N стоит на изоляторе.</li>
+    </ul>
+    <div class="callout danger">
+      <div class="t">Два запрета</div>
+      PE нельзя заводить на клеммы УЗО и нельзя брать нейтраль группы до QD2. Иначе УЗО
+      будет ложно срабатывать, а защита — не работать.
+    </div>
+  </div>
+</div>
+
+<h2 id="s7">7. Силовая разводка L</h2>
+<div class="step">
+  <div class="num">7</div>
+  <div class="body">
+    <h2>Гребёнки и перемычки</h2>
+    <ol>
+      <li>Установить гребёнки на верхние клеммы групповых автоматов: ряд 1 — PS1/4 (QF1–QF4),
+      ряд 2 — PS1/9 (QF5–QF13), ряд 3 — PS1/3 (QF14, QF16, QF17). PS1/2…PS1/12 — сборные шины
+      фиксированной длины, <b>не режутся</b>; концевой изолятор PS-END 0 — в комплекте.</li>
+      <li>Подать L с выхода QD2 на вводную клемму гребёнки ряда 1 (TDM SQ0818-0001 или аналог,
+      100–125 А, 4–25 мм²), провод 1×6 чёрный, НШВИ 6,0-12. Прямой НШВИ в клемму автомата
+      вместе с зубом не заводить: клемма S201 рассчитана на его номинал (16 А), а через точку
+      ввода идёт ток всех групп — до 40 А.</li>
+      <li>Соединить вводные клеммы рядов перемычкой 1×6 (ряд 1 → ряд 2 → ряд 3) с НШВИ
+      с обеих сторон.</li>
+      <li>Альтернатива при отсутствии гребёнок — перемычки 1×6 между входами автоматов;
+      хуже по трудозатратам, но электрически равнозначно.</li>
+      <li>Протянуть все винты. Момент затяжки — по инструкции ABB (не «на глаз»).</li>
+    </ol>
+    <div class="callout info">
+      <div class="t">Что должно получиться</div>
+      Все 16 групповых автоматов получают L только с выхода QD2. Ни один автомат не сидит
+      на L до QD2 и не соединён с L соседнего ряда в обход гребёнки.
+    </div>
+    <figure>
+      <img class="realistic" src="схемы/10_рис2_автоматы_гребенка.png" width="3200" height="1800"
+           alt="Автоматы ABB S201 на DIN-рейке, гребёнка ABB PS1/4 и вводная клемма с проводом 1×6">
+      <figcaption>Рис. 2. Автоматы ABB S201 с гребёнкой PS1/4: зубья входят в верхние клеммы,
+      питание гребёнки — через вводную клемму проводом 1×6 с НШВИ. Сгенерированная реалистичная иллюстрация, не фотография
+      собранного ЩР-1; внешний вид и пропорции условны.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<h2 id="s8">8. Ввод и цепь Q1 → QD1 → QV1 → QD2</h2>
+<div class="step">
+  <div class="num">8</div>
+  <div class="body">
+    <h2>Подключить ввод и аппараты защиты</h2>
+    <ol>
+      <li>Вводной кабель 3×10: <b>L</b> — на Q1 (полюс 1), <b>N</b> — на Q1 (полюс 2), <b>PE</b> — сразу
+      на шину PE. Q1 — 2P, коммутирует и фазу, и ноль.</li>
+      <li>С выхода Q1 — на QD1 (2P); с выхода QD1 — на QV1; с выхода QV1 — на QD2.</li>
+      <li>С выхода QD2: L — на шину/гребёнки групп, N — на шину N.</li>
+      <li>Жилы 3×10 — НШВИ или наконечники по сечению; зачистка без надреза жилы.</li>
+      <li>Маркировать вводной кабель и жилы: «Ввод», «L», «N», «PE».</li>
+    </ol>
+    <figure>
+      <img class="realistic" src="схемы/10_рис3_ввод_узо_реле.png" width="3600" height="2100"
+           alt="Первая рейка ЩР-1: вводной автомат Q1, УЗО QD1, реле напряжения QV1, УЗО QD2, автоматы QF1–QF4 и шины N и PE">
+      <figcaption>Рис. 3. Первая рейка: Q1, противопожарное УЗО QD1, реле напряжения QV1,
+      групповое УЗО QD2 и автоматы QF1–QF4; внизу — шины N и PE. Внешний вид Q1, QD1, QV1 и QD2
+      уточнён по фотографиям карточек товаров Shop220. Сгенерированная реалистичная
+      иллюстрация, не фотография собранного ЩР-1. Клеммы и трассы проводов условны: подключение
+      выполнять по рис. 4, <a href="03_план_щита.md">03_план_щита.md</a> и инструкциям производителей.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 900 398" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Упрощённая схема соединений ЩР-1">
+        <rect width="900" height="398" fill="#fff"/>
+        <g font-family="Arial, sans-serif">
+          <text x="20" y="20" font-size="13" font-weight="700" fill="#5b6770">Ввод 3×10 · C40</text>
+
+          <rect x="20" y="30" width="120" height="34" rx="5" fill="#e8f0fe" stroke="#1f4e79"/>
+          <text x="80" y="52" font-size="13" text-anchor="middle" fill="#1f4e79">Q1 · C40</text>
+
+          <rect x="20" y="74" width="120" height="34" rx="5" fill="#e6f4ea" stroke="#1e7b34"/>
+          <text x="80" y="96" font-size="13" text-anchor="middle" fill="#14532d">QD1 · 100 мА</text>
+
+          <rect x="20" y="118" width="120" height="34" rx="5" fill="#fff4e5" stroke="#b26a00"/>
+          <text x="80" y="140" font-size="13" text-anchor="middle" fill="#7a4a00">QV1 · РН-240Т</text>
+
+          <rect x="20" y="162" width="120" height="34" rx="5" fill="#e6f4ea" stroke="#1e7b34"/>
+          <text x="80" y="184" font-size="13" text-anchor="middle" fill="#14532d">QD2 · 30 мА</text>
+
+          <line x1="80" y1="64" x2="80" y2="74" stroke="#1f2a37" stroke-width="2"/>
+          <line x1="80" y1="108" x2="80" y2="118" stroke="#1f2a37" stroke-width="2"/>
+          <line x1="80" y1="152" x2="80" y2="162" stroke="#1f2a37" stroke-width="2"/>
+          <line x1="80" y1="196" x2="80" y2="240" stroke="#1f2a37" stroke-width="2"/>
+
+          <!-- шины -->
+          <line x1="10" y1="226" x2="880" y2="226" stroke="#2e8b57" stroke-width="3"/>
+          <line x1="80" y1="240" x2="880" y2="240" stroke="#1a1a1a" stroke-width="3.4"/>
+          <line x1="100" y1="256" x2="880" y2="256" stroke="#1f5fbf" stroke-width="3"/>
+
+          <text x="14" y="222" font-size="11" fill="#2e8b57" font-weight="700">PE</text>
+          <text x="88" y="236" font-size="11" fill="#1a1a1a" font-weight="700">L</text>
+          <text x="104" y="272" font-size="11" fill="#1f5fbf" font-weight="700">N</text>
+
+          <!-- группы -->
+          <g text-anchor="middle">
+            <rect x="135" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="150" y="288" font-size="10" fill="#1f2a37">QF1</text>
+            <rect x="181" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="196" y="288" font-size="10" fill="#1f2a37">QF2</text>
+            <rect x="227" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="242" y="288" font-size="10" fill="#1f2a37">QF3</text>
+            <rect x="273" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="288" y="288" font-size="10" fill="#1f2a37">QF4</text>
+            <rect x="319" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="334" y="288" font-size="10" fill="#1f2a37">QF5</text>
+            <rect x="365" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="380" y="288" font-size="10" fill="#1f2a37">QF6</text>
+            <rect x="411" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="426" y="288" font-size="10" fill="#1f2a37">QF7</text>
+            <rect x="457" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="472" y="288" font-size="10" fill="#1f2a37">QF8</text>
+            <rect x="503" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="518" y="288" font-size="10" fill="#1f2a37">QF9</text>
+            <rect x="549" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="564" y="288" font-size="10" fill="#1f2a37">QF10</text>
+            <rect x="595" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="610" y="288" font-size="10" fill="#1f2a37">QF11</text>
+            <rect x="641" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="656" y="288" font-size="10" fill="#1f2a37">QF12</text>
+            <rect x="687" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="702" y="288" font-size="10" fill="#1f2a37">QF13</text>
+            <rect x="733" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="748" y="288" font-size="10" fill="#1f2a37">QF14</text>
+            <rect x="779" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="794" y="288" font-size="10" fill="#1f2a37">QF16</text>
+            <rect x="825" y="270" width="30" height="28" rx="4" fill="#eef3fa" stroke="#41576f"/>
+            <text x="840" y="288" font-size="10" fill="#1f2a37">QF17</text>
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.6">
+            <line x1="150" y1="240" x2="150" y2="270"/>
+            <line x1="196" y1="240" x2="196" y2="270"/>
+            <line x1="242" y1="240" x2="242" y2="270"/>
+            <line x1="288" y1="240" x2="288" y2="270"/>
+            <line x1="334" y1="240" x2="334" y2="270"/>
+            <line x1="380" y1="240" x2="380" y2="270"/>
+            <line x1="426" y1="240" x2="426" y2="270"/>
+            <line x1="472" y1="240" x2="472" y2="270"/>
+            <line x1="518" y1="240" x2="518" y2="270"/>
+            <line x1="564" y1="240" x2="564" y2="270"/>
+            <line x1="610" y1="240" x2="610" y2="270"/>
+            <line x1="656" y1="240" x2="656" y2="270"/>
+            <line x1="702" y1="240" x2="702" y2="270"/>
+            <line x1="748" y1="240" x2="748" y2="270"/>
+            <line x1="794" y1="240" x2="794" y2="270"/>
+            <line x1="840" y1="240" x2="840" y2="270"/>
+          </g>
+          <g font-size="9" fill="#5b6770" text-anchor="middle">
+            <text x="150" y="316">Гр1</text><text x="196" y="316">Гр2</text>
+            <text x="242" y="316">Гр3</text><text x="288" y="316">Гр4</text>
+            <text x="334" y="316">Гр5</text><text x="380" y="316">Гр6</text>
+            <text x="426" y="316">Гр7</text><text x="472" y="316">Гр8</text>
+            <text x="518" y="316">Гр9</text><text x="564" y="316">Гр10</text>
+            <text x="610" y="316">Гр11</text><text x="656" y="316">Гр12</text>
+            <text x="702" y="316">Гр13</text><text x="748" y="316">Гр14</text>
+            <text x="794" y="316">Гр16</text><text x="840" y="316">Гр17</text>
+          </g>
+          <text x="20" y="360" font-size="12" fill="#5b6770">
+            L — через гребёнки; N каждой группы — на шину N; PE — на шину PE.
+          </text>
+          <text x="20" y="378" font-size="12" fill="#5b6770">
+            Полная схема соединений — 03_план_щита.md §8 и документация/схемы.
+          </text>
+        </g>
+      </svg>
+      <figcaption>Рис. 4. Упрощённая схема: цепь ввода, шины и распределение L по группам.
+      Индивидуальные отводы N и PE не показаны, чтобы не перегружать рисунок; пересечения без точек — не соединения.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<h2 id="s9">9. Групповые линии и маркировка</h2>
+<div class="step">
+  <div class="num">9</div>
+  <div class="body">
+    <h2>Подключить 16 групп</h2>
+    <ol>
+      <li>Кабель каждой группы: <b>L</b> — на нижнюю клемму своего QF; <b>N</b> — на шину N;
+      <b>PE</b> — на шину PE.</li>
+      <li>Сечение — по таблице групп: 3×1,5 (освещение и подсветка), 3×2,5 (розетки, санузел,
+      кондиционер), 3×4 (варочная, духовка).</li>
+      <li>Каждый кабель промаркировать у щита: «ГрN — назначение». Жилы — бирками L/N/PE.</li>
+      <li>Завести кабели в корпус через вводы/сальники, закрепить стяжками, оставить запас
+      на перекоммутацию.</li>
+      <li>Проверить соответствие «группа — автомат — кабель» по таблице; ошибки на этом шаге
+      дороже всего.</li>
+    </ol>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="c">Гр.</th><th>Автомат</th><th class="c">Iном</th><th class="c">Кабель</th><th>Назначение</th><th>Точки</th></tr></thead>
+      <tbody>
+        <tr><td class="c">Гр1</td><td>QF1</td><td class="c">10 А</td><td class="c">3×1,5</td><td>освещение кухни</td><td>L1–L6, E1, E2; V2, V4</td></tr>
+        <tr><td class="c">Гр2</td><td>QF2</td><td class="c">10 А</td><td class="c">3×1,5</td><td>освещение гостиной, спальни, прихожей</td><td>L7–L24, E5; V1, V5–V8</td></tr>
+        <tr><td class="c">Гр3</td><td>QF3</td><td class="c">10 А</td><td class="c">3×1,5</td><td>освещение санузла</td><td>L25–L29, E6, M1; V3</td></tr>
+        <tr><td class="c">Гр4</td><td>QF4</td><td class="c">6 А</td><td class="c">3×1,5</td><td>освещение над входной дверью</td><td>E7; управление из щита</td></tr>
+        <tr><td class="c">Гр5</td><td>QF5</td><td class="c">16 А</td><td class="c">3×2,5</td><td>розетки рабочей зоны кухни</td><td>Р1–Р3, Р6, Р10</td></tr>
+        <tr><td class="c">Гр6</td><td>QF6</td><td class="c">16 А</td><td class="c">3×4</td><td>варочная панель AEG HRB32310CB</td><td>Р4 (клеммник)</td></tr>
+        <tr><td class="c">Гр7</td><td>QF7</td><td class="c">16 А</td><td class="c">3×4</td><td>духовой шкаф</td><td>Р5</td></tr>
+        <tr><td class="c">Гр8</td><td>QF8</td><td class="c">16 А</td><td class="c">3×2,5</td><td>СВЧ</td><td>Р9</td></tr>
+        <tr><td class="c">Гр9</td><td>QF9</td><td class="c">16 А</td><td class="c">3×2,5</td><td>холодильник, ПММ</td><td>Р11, Р12</td></tr>
+        <tr><td class="c">Гр10</td><td>QF10</td><td class="c">16 А</td><td class="c">3×2,5</td><td>розетки зоны ТВ, блок над диваном</td><td>Р7–Р8, Р13–Р14</td></tr>
+        <tr><td class="c">Гр11</td><td>QF11</td><td class="c">16 А</td><td class="c">3×2,5</td><td>розетки спальной зоны</td><td>Р15–Р16</td></tr>
+        <tr><td class="c">Гр12</td><td>QF12</td><td class="c">16 А</td><td class="c">3×2,5</td><td>розетки рабочего места</td><td>Р17–Р20, E4</td></tr>
+        <tr><td class="c">Гр13</td><td>QF13</td><td class="c">16 А</td><td class="c">3×2,5</td><td>розетки прихожей, пылесос</td><td>Р21–Р25, Р29</td></tr>
+        <tr><td class="c">Гр14</td><td>QF14</td><td class="c">6 А</td><td class="c">3×1,5</td><td>подсветка шкафов</td><td>E3, E8</td></tr>
+        <tr><td class="c">Гр16</td><td>QF16</td><td class="c">16 А</td><td class="c">3×2,5</td><td>санузел: стиральная, розетки, тёплый пол</td><td>Р26–Р28, T1</td></tr>
+        <tr><td class="c">Гр17</td><td>QF17</td><td class="c">16 А</td><td class="c">3×2,5</td><td>кондиционер</td><td>вывод по месту</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure>
+      <svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Подключение групповой линии к автомату, шинам N и PE">
+        <rect width="900" height="390" fill="#fff"/>
+        <g font-family="Arial, sans-serif">
+          <!-- гребёнка -->
+          <text x="300" y="46" font-size="12" fill="#5b6770">Гребёнки L (PS1) от QD2</text>
+          <rect x="250" y="58" width="420" height="8" rx="2" fill="#1a1a1a"/>
+          <g fill="#1a1a1a">
+            <rect x="376" y="66" width="8" height="18"/>
+            <rect x="516" y="66" width="8" height="18"/>
+          </g>
+
+          <!-- автоматы -->
+          <rect x="330" y="84" width="100" height="86" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.6"/>
+          <text x="380" y="118" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2a37">QF5</text>
+          <text x="380" y="138" font-size="12" text-anchor="middle" fill="#41576f">C16</text>
+          <circle cx="380" cy="84" r="3" fill="#fff" stroke="#1f2a37" stroke-width="1.5"/>
+          <circle cx="520" cy="84" r="3" fill="#fff" stroke="#1f2a37" stroke-width="1.5"/>
+
+          <rect x="470" y="84" width="100" height="86" rx="6" fill="#eef3fa" stroke="#41576f" stroke-width="1.6"/>
+          <text x="520" y="118" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2a37">QF6</text>
+          <text x="520" y="138" font-size="12" text-anchor="middle" fill="#41576f">C16</text>
+
+          <!-- выходы QF5 -->
+          <line x1="356" y1="170" x2="356" y2="290" stroke="#1a1a1a" stroke-width="2.4"/>
+          <line x1="380" y1="170" x2="380" y2="290" stroke="#1f5fbf" stroke-width="2.4"/>
+          <line x1="404" y1="170" x2="404" y2="290" stroke="#2e8b57" stroke-width="2.4"/>
+          <line x1="404" y1="170" x2="404" y2="290" stroke="#f2c200" stroke-width="2.4" stroke-dasharray="5 5"/>
+
+          <!-- кабель -->
+          <rect x="318" y="300" width="176" height="52" rx="8" fill="#fff" stroke="#c3cdd8"/>
+          <text x="406" y="322" font-size="13" text-anchor="middle" fill="#1f2a37">Кабель 3×2,5 · Гр5</text>
+          <text x="406" y="340" font-size="11" text-anchor="middle" fill="#5b6770">розетки рабочей зоны кухни</text>
+
+          <!-- подписи -->
+          <text x="612" y="205" font-size="12" fill="#1f2a37" font-weight="700">L — нижняя клемма QF</text>
+          <text x="612" y="225" font-size="12" fill="#1f2a37" font-weight="700">N — шина N после QD2</text>
+          <text x="612" y="245" font-size="12" fill="#1f2a37" font-weight="700">PE — шина PE, не через УЗО</text>
+          <line x1="600" y1="200" x2="414" y2="200" stroke="#a9b4c0" stroke-width="1"/>
+          <line x1="600" y1="220" x2="388" y2="220" stroke="#a9b4c0" stroke-width="1"/>
+          <line x1="600" y1="240" x2="392" y2="240" stroke="#a9b4c0" stroke-width="1"/>
+        </g>
+      </svg>
+      <figcaption>Рис. 5. Подключение одной групповой линии: L — через автомат, N и PE — на шины.
+      Одинаково для всех 16 групп.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<h2 id="s10">10. Проверки и пуск</h2>
+<div class="step">
+  <div class="num">10</div>
+  <div class="body">
+    <h2>Проверить щит до подачи и после</h2>
+    <h3>До подачи напряжения</h3>
+    <ul>
+      <li>Визуальный контроль: нет оголённых жил вне клемм, все заглушки на резерве, кабели
+      не пережаты дверцей.</li>
+      <li>Протяжка всех клемм — по инструкции производителя. Особое внимание — N/PE и гребёнкам.</li>
+      <li>Сопротивление изоляции мегаомметром 500 В: L–N, L–PE, N–PE — не менее 0,5 МОм
+      (ПУЭ-7, гл. 1.8). Аппараты при измерении — во включённом положении, электроника
+      (реле напряжения) отключена по инструкции.</li>
+      <li>Проверить соответствие маркировки групп таблице и фактическим линиям.</li>
+    </ul>
+    <h3>После подачи</h3>
+    <ul>
+      <li>Подать напряжение без нагрузки: проверить индикацию реле напряжения, отсутствие
+      срабатываний УЗО.</li>
+      <li>Нажать TEST на QD1 и QD2 — оба должны отключиться. Проверить прибором ток утечки
+      и время отключения QD2 30 мА — по паспорту / ГОСТ IEC 61008-1.</li>
+      <li>Включить группы по одной, проверить работу освещения и розеток, отсутствие ложных
+      срабатываний.</li>
+      <li>Уставки РН-240Т — по паспорту (порог и время возврата), проверить срабатывание
+      и автоматическое возвращение.</li>
+      <li>Закрыть щит, наклеить маркировку на дверцу, вложить в карман A4 схему и таблицу групп.</li>
+    </ul>
+    <div class="callout ok">
+      <div class="t">Готовность</div>
+      Щит собран, проверен и промаркирован. Резерв 12 модулей — свободен и закрыт заглушками.
+      Фото щита до закрытия — в архив объекта.
+    </div>
+  </div>
+</div>
+
+<h2 id="check">Чек-лист приёмки</h2>
+<label class="check"><input type="checkbox"> Все аппараты стоят по компоновке §7 и защёлкнуты на рейках</label>
+<label class="check"><input type="checkbox"> Порядок Q1 → QD1 → QV1 → QD2 соблюдён</label>
+<label class="check"><input type="checkbox"> PE заведён от ввода напрямую, не через УЗО</label>
+<label class="check"><input type="checkbox"> N групп — только на шину N после QD2; N и PE не объединены</label>
+<label class="check"><input type="checkbox"> Все 16 автоматов получают L с выхода QD2 (гребёнки/перемычки)</label>
+<label class="check"><input type="checkbox"> Сечения соответствуют группам: 3×1,5 / 3×2,5 / 3×4</label>
+<label class="check"><input type="checkbox"> Маркировка всех групп, кабелей и жил нанесена и совпадает с таблицей</label>
+<label class="check"><input type="checkbox"> Клеммы протянуты по моменту производителя</label>
+<label class="check"><input type="checkbox"> Сопротивление изоляции не менее 0,5 МОм</label>
+<label class="check"><input type="checkbox"> QD1 и QD2 срабатывают по кнопке TEST; QD2 проверен прибором</label>
+<label class="check"><input type="checkbox"> Реле напряжения настроено и проверено</label>
+<label class="check"><input type="checkbox"> Резерв 12 модулей закрыт заглушками; схема в кармане A4</label>
+
+<h2 id="errors">Типовые ошибки</h2>
+<div class="cols2">
+  <div class="card">
+    <h3>PE через УЗО</h3>
+    <p class="small">Заводить PE на клеммы QD1/QD2 нельзя: УЗО будет ложно срабатывать,
+    а защита — работать неправильно. PE идёт только на шину PE.</p>
+  </div>
+  <div class="card">
+    <h3>Нейтраль до УЗО</h3>
+    <p class="small">Если N группы взять до QD2, ток утечки пойдёт в обход — УЗО не сработает
+    или сработает ложно. Нейтраль каждой группы — только с шины N после QD2.</p>
+  </div>
+  <div class="card">
+    <h3>32 А на линию духовки</h3>
+    <p class="small">Духовка и варочная — 3×4 при автомате 16 А. Ставить 32 А нельзя:
+    розетка/клеммник 16 А останутся без защиты.</p>
+  </div>
+  <div class="card">
+    <h3>Два УЗО 30 мА подряд</h3>
+    <p class="small">Селективности нет: при утечке отключится неизвестно какое. Вводное УЗО —
+    100 мА тип A-S, групповое — 30 мА тип A.</p>
+  </div>
+  <div class="card">
+    <h3>Незатянутые клеммы</h3>
+    <p class="small">Самая частая причина нагрева и ложных отключений. Протягивать все клеммы,
+    включая шины N/PE и гребёнки, по моменту производителя.</p>
+  </div>
+  <div class="card">
+    <h3>Путаница групп</h3>
+    <p class="small">Кабель Гр8 на автомате Гр9 ищется часами. Маркировать кабель и жилы
+    до подключения, сверять по таблице после.</p>
+  </div>
+</div>
+
+<h2 id="appendix">Приложение. Состав щита (корзина)</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Позиция</th><th>Модель / артикул</th><th class="c">Кол-во</th><th>Статус</th></tr></thead>
+  <tbody>
+    <tr><td>Q1</td><td>ABB S202 C40 · 2CDS252001R0404</td><td class="c">1</td><td>в наличии</td></tr>
+    <tr><td>QD1</td><td>ABB F202 A S-63/0,1 · 2CSF202201R2630</td><td class="c">1</td><td><b>под заказ</b></td></tr>
+    <tr><td>QV1</td><td>Новатек РН-240Т · 3425600240т</td><td class="c">1</td><td>в наличии</td></tr>
+    <tr><td>QD2</td><td>ABB F202 A-40/0,03 · 2CSF202101R1400</td><td class="c">1</td><td>в наличии</td></tr>
+    <tr><td>QF1–QF3</td><td>ABB S201 C10 · 2CDS251001R0104</td><td class="c">4</td><td>3 + 1 запас</td></tr>
+    <tr><td>QF4, QF14</td><td>ABB S201 C6 · 2CDS251001R0064</td><td class="c">2</td><td>в наличии</td></tr>
+    <tr><td>QF5–QF13, QF16, QF17</td><td>ABB S201 C16 · 2CDS251001R0164</td><td class="c">11</td><td>в наличии</td></tr>
+    <tr><td>Гребёнка L, ряд 1</td><td>ABB PS1/4 · 2CDL210001R1004</td><td class="c">1</td><td>проверить</td></tr>
+    <tr><td>Гребёнка L, ряд 2</td><td>ABB PS1/9 · 2CDL210001R1009</td><td class="c">1</td><td>проверить</td></tr>
+    <tr><td>Гребёнка L, ряд 3</td><td>ABB PS1/3 · 2CDL210001R1003</td><td class="c">1</td><td>проверить</td></tr>
+    <tr><td>Вводная клемма гребёнки</td><td>TDM SQ0818-0001 · 100–125 А, 4–25 мм²</td><td class="c">3</td><td>проверить</td></tr>
+    <tr><td>Шина N</td><td>ИЭК YNN10-812-24C2-K07</td><td class="c">1</td><td>в наличии</td></tr>
+    <tr><td>Шина PE</td><td>EKF sn0-125-24-k</td><td class="c">1</td><td>в наличии</td></tr>
+    <tr><td>Провод внутри щита</td><td>ПуГВнг(А)-LS 1×6: чёрный / синий / PE</td><td class="c">по 3 м</td><td>в наличии</td></tr>
+    <tr><td>НШВИ</td><td>EKF nhvi-6.0-12, 50 шт</td><td class="c">1 уп.</td><td>в наличии</td></tr>
+    <tr><td>Маркировка</td><td>0–9 2,5 мм + клипсы 15 мм; МКН 1,5/2,5/4</td><td class="c">компл.</td><td>в наличии</td></tr>
+    <tr><td>Расходники</td><td>Стяжки, изолента, карман A4</td><td class="c">компл.</td><td>в наличии</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout info">
+  <div class="t">Ограничения, которые инструкция не снимает</div>
+  Общий стояк C65 на 4 электрические квартиры недостаточен (расчётный ток до 97 А при номинале 65 А) —
+  это зона УК, в квартирном щите не решается. Длины кабелей в исходниках отсутствуют — метраж
+  и запас 5–10 % считать после обмеров. QD1 — под заказ; до поставки допустима замена SE S9R28263.
+</div>
+
+<div class="footer">
+  <span>ЩР-1 · Инструкция по сборке · 17.12.2026</span>
+  <span>Основание: 03_план_щита.md · 07_спецификация.md · в корзину.md</span>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="906" viewBox="0 0 1160 906">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="1160" height="906" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр2 — Гостиная, спальня, прихожая</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF2 10A · QD2 30 мА · 3×1,5 · 18 светильников + 3 вывода</text>
+<line x1="40" y1="78" x2="1120" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,478 330,478" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 582,478 582,142 620,142" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,142 872,142 872,198 910,198" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,142 872,142 872,310 910,310" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 582,478 582,254 620,254" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,254 872,254 872,422 910,422" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 582,478 582,366 620,366" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,366 872,366 872,534 910,534" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 620,478" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,478 872,478 872,646 910,646" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 582,478 582,590 620,590" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,590 872,590 872,758 910,758" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 582,478 582,702 620,702" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,478 582,478 582,814 620,814" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="436" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="473" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF2</tspan>
+<tspan x="145" dy="20">10A</tspan>
+</text>
+<rect x="330" y="436" width="210" height="84" rx="10" fill="#FFF4E5" stroke="#B26A00" stroke-width="2.0"/>
+<text x="435" y="473" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A4A00" text-anchor="middle">
+<tspan x="435" dy="0">К2</tspan>
+<tspan x="435" dy="20">коробки</tspan>
+</text>
+<rect x="620" y="100" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V1</tspan>
+<tspan x="725" dy="20">2-кл</tspan>
+</text>
+<rect x="910" y="156" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="193" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L7–L12</tspan>
+<tspan x="1015" dy="20">6 спотов</tspan>
+</text>
+<rect x="910" y="268" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="305" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">E5</tspan>
+<tspan x="1015" dy="20">тумба ТВ</tspan>
+</text>
+<rect x="620" y="212" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V5</tspan>
+<tspan x="725" dy="20">1-кл</tspan>
+</text>
+<rect x="910" y="380" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L20–L22</tspan>
+<tspan x="1015" dy="20">3 спота</tspan>
+</text>
+<rect x="620" y="324" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="361" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V6</tspan>
+<tspan x="725" dy="20">1-кл</tspan>
+</text>
+<rect x="910" y="492" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="529" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L23</tspan>
+<tspan x="1015" dy="20">настенный</tspan>
+</text>
+<rect x="620" y="436" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="473" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V7</tspan>
+<tspan x="725" dy="20">1-кл</tspan>
+</text>
+<rect x="910" y="604" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="641" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L24</tspan>
+<tspan x="1015" dy="20">настенный</tspan>
+</text>
+<rect x="620" y="548" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="585" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V8</tspan>
+<tspan x="725" dy="20">2-кл</tspan>
+</text>
+<rect x="910" y="716" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="753" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L13–L19</tspan>
+<tspan x="1015" dy="20">7 спотов</tspan>
+</text>
+<rect x="620" y="660" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="697" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">E3</tspan>
+<tspan x="725" dy="20">шкаф</tspan>
+</text>
+<rect x="620" y="772" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="809" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">E4</tspan>
+<tspan x="725" dy="20">стол</tspan>
+</text>
+<text x="40" y="888" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">L23 (слева) шлейфует L24 (справа); коробка до выключателей — независимое управление V6/V7.</text>
+</svg>

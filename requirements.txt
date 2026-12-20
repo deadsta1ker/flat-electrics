@@ -1,0 +1,6 @@
+# Зависимости для пересборки документов и схем.
+# Проверки validate_data.py и check_project.py работают на стандартной библиотеке,
+# но check_project.py читает XLSX через openpyxl.
+
+openpyxl>=3.1
+PyMuPDF>=1.24

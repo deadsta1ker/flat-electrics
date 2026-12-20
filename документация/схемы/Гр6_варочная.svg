@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="274" viewBox="0 0 870 274">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="870" height="274" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр6 — Варочная панель</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF6 16A · QD2 30 мА · 3×4 · 1 вывод</text>
+<line x1="40" y1="78" x2="830" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,162 330,162" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,162 620,162" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="120" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="157" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF6</tspan>
+<tspan x="145" dy="20">16A</tspan>
+</text>
+<rect x="330" y="120" width="210" height="84" rx="10" fill="#FFF4E5" stroke="#B26A00" stroke-width="2.0"/>
+<text x="435" y="157" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A4A00" text-anchor="middle">
+<tspan x="435" dy="0">К6</tspan>
+<tspan x="435" dy="20">клеммник</tspan>
+</text>
+<rect x="620" y="100" width="210" height="124" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">Р4</tspan>
+<tspan x="725" dy="20">AEG</tspan>
+<tspan x="725" dy="20">2,9 кВт</tspan>
+<tspan x="725" dy="20">H=100</tspan>
+</text>
+<text x="40" y="256" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Р4 — клеммник/силовой вывод 16 А, не розетка. 3×4, 2,9 кВт; 3×6 не требуется.</text>
+</svg>

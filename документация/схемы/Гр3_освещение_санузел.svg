@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="458" viewBox="0 0 1160 458">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="1160" height="458" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр3 — Освещение санузла</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF3 10A · QD2 30 мА · 3×1,5 · 5 светильников + вывод + вентилятор</text>
+<line x1="40" y1="78" x2="1120" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,254 330,254" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,254 620,254" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,254 872,254 872,142 910,142" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,254 910,254" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,254 872,254 872,366 910,366" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="212" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF3</tspan>
+<tspan x="145" dy="20">10A</tspan>
+</text>
+<rect x="330" y="212" width="210" height="84" rx="10" fill="#FFF4E5" stroke="#B26A00" stroke-width="2.0"/>
+<text x="435" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A4A00" text-anchor="middle">
+<tspan x="435" dy="0">К3</tspan>
+<tspan x="435" dy="20">коробка</tspan>
+</text>
+<rect x="620" y="212" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V3</tspan>
+<tspan x="725" dy="20">2-кл</tspan>
+</text>
+<rect x="910" y="100" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L25–L29</tspan>
+<tspan x="1015" dy="20">5 влагостойких</tspan>
+</text>
+<rect x="910" y="212" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">E6</tspan>
+<tspan x="1015" dy="20">зеркало</tspan>
+</text>
+<rect x="910" y="324" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="361" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">M1</tspan>
+<tspan x="1015" dy="20">вентилятор</tspan>
+</text>
+<text x="40" y="440" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">E6 принят на клавишу освещения V3; отдельный выключатель — уточнить.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="254" viewBox="0 0 1160 254">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="1160" height="254" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр10 — Зона ТВ, блок над диваном</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF10 16A · QD2 30 мА · 3×2,5 · 4 розетки</text>
+<line x1="40" y1="78" x2="1120" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,152 330,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,152 620,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,152 910,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="110" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF10</tspan>
+<tspan x="145" dy="20">16A</tspan>
+</text>
+<rect x="330" y="110" width="210" height="84" rx="10" fill="#FFF4E5" stroke="#B26A00" stroke-width="2.0"/>
+<text x="435" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A4A00" text-anchor="middle">
+<tspan x="435" dy="0">К10</tspan>
+<tspan x="435" dy="20">коробка</tspan>
+</text>
+<rect x="620" y="100" width="210" height="104" rx="10" fill="#FFF8E1" stroke="#C9A227" stroke-width="2.6"/>
+<text x="725" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6B4F00" text-anchor="middle">
+<tspan x="725" dy="0">Блок</tspan>
+<tspan x="725" dy="20">Р7–Р8</tspan>
+<tspan x="725" dy="20">H=900</tspan>
+</text>
+<rect x="910" y="100" width="210" height="104" rx="10" fill="#FFF8E1" stroke="#C9A227" stroke-width="2.6"/>
+<text x="1015" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6B4F00" text-anchor="middle">
+<tspan x="1015" dy="0">Блок</tspan>
+<tspan x="1015" dy="20">Р13–Р14</tspan>
+<tspan x="1015" dy="20">H=300</tspan>
+</text>
+<text x="40" y="236" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Р7/Р8 (над диваном) шлейфуют Р13/Р14; V1 — освещение, Гр2.</text>
+</svg>

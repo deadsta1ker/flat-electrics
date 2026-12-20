@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="478" viewBox="0 0 1160 478">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#44546A"/></marker></defs>
+<rect width="1160" height="478" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2A37">Гр1 — Освещение кухни</text>
+<text x="40" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5B6770">QF1 10A · QD2 30 мА · 3×1,5 · 6 светильников + 2 вывода</text>
+<line x1="40" y1="78" x2="1120" y2="78" stroke="#E1E4E8" stroke-width="1"/>
+<polyline points="250,264 330,264" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,264 582,264 582,152 620,152" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,152 872,152 872,142 910,142" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,264 620,264" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,264 872,264 872,254 910,254" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="830,264 872,264 872,376 910,376" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="540,264 582,264 582,376 620,376" fill="none" stroke="#44546A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="222" width="210" height="84" rx="10" fill="#E8F0FE" stroke="#1F4E79" stroke-width="2.0"/>
+<text x="145" y="259" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F4E79" text-anchor="middle">
+<tspan x="145" dy="0">QF1</tspan>
+<tspan x="145" dy="20">10A</tspan>
+</text>
+<rect x="330" y="222" width="210" height="84" rx="10" fill="#FFF4E5" stroke="#B26A00" stroke-width="2.0"/>
+<text x="435" y="259" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A4A00" text-anchor="middle">
+<tspan x="435" dy="0">К1</tspan>
+<tspan x="435" dy="20">коробка</tspan>
+</text>
+<rect x="620" y="110" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V4</tspan>
+<tspan x="725" dy="20">1-кл</tspan>
+</text>
+<rect x="910" y="100" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="137" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L1–L4</tspan>
+<tspan x="1015" dy="20">4 спота</tspan>
+</text>
+<rect x="620" y="222" width="210" height="84" rx="10" fill="#FDECEA" stroke="#B00020" stroke-width="2.0"/>
+<text x="725" y="259" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#7A0016" text-anchor="middle">
+<tspan x="725" dy="0">V2</tspan>
+<tspan x="725" dy="20">2-кл</tspan>
+</text>
+<rect x="910" y="212" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="249" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">L5–L6</tspan>
+<tspan x="1015" dy="20">2 подвесных</tspan>
+</text>
+<rect x="910" y="324" width="210" height="104" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="1015" y="361" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="1015" dy="0">E1</tspan>
+<tspan x="1015" dy="20">рабочая</tspan>
+<tspan x="1015" dy="20">поверхность</tspan>
+</text>
+<rect x="620" y="334" width="210" height="84" rx="10" fill="#F5F5F5" stroke="#7A828A" stroke-width="2.0"/>
+<text x="725" y="371" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#222222" text-anchor="middle">
+<tspan x="725" dy="0">E2</tspan>
+<tspan x="725" dy="20">шкаф</tspan>
+</text>
+<text x="40" y="460" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7A828A">Схема электрическая. Трассы и длины — по факту, требуют замера.</text>
+</svg>
