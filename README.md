@@ -162,6 +162,17 @@ python3 scripts/build_panel_scheme.py документация/схемы --scal
 
 Проект собран по воспроизводимому конвейеру с разделением ролей: проектировщик, спецификационист, нормоконтролёр, документалист, закупка. Правила, справочники и границы ответственности — в [методика/README.md](методика/README.md). Там же `CLAUDE.md` проекта и описания агентов.
 
+## Скил аудита
+
+В репозитории лежит Claude Code skill **`apartment-electrical-audit`** — проверка электрики квартиры по этому же чек-листу: группы и нагрузки, автоматы и УЗО, сечения, селективность, ΔU, резерв щита и ссылки на нормы.
+
+- [SKILL.md](.claude/skills/apartment-electrical-audit/SKILL.md) — когда вызывать и как проверять;
+- [checklist.md](.claude/skills/apartment-electrical-audit/references/checklist.md) — 13 разделов проверок;
+- [report-template.md](.claude/skills/apartment-electrical-audit/references/report-template.md) — формат отчёта;
+- [example-report.md](.claude/skills/apartment-electrical-audit/examples/example-report.md) — пример на данных этого проекта.
+
+Пользуются двумя способами: открыть репозиторий в Claude Code и попросить «проверь электрику по этому проекту» — скил подхватится сам; либо читать `checklist.md` как обычный чек-лист, без Claude.
+
 ## Лицензия
 
 - Код в `scripts/` — MIT, см. [LICENSE](LICENSE).
